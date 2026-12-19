@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+
+import { MobileHeader } from "@/components/layout/mobile-header";
+import { Sidebar } from "@/components/layout/sidebar";
+import { SkipLink } from "@/components/layout/skip-link";
+import { loadNavModel } from "@/lib/nav-data";
+
 import "./globals.css";
 
 // Inter is the typeface in the Figma style guide. next/font downloads it at
@@ -10,20 +16,37 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Review Reporter",
+  title: { default: "Review Reporter", template: "%s · Review Reporter" },
   description:
     "Weekly app review reports for Clash Royale, Revolut and Duolingo, with verified quotes.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Read once at build time from data/ (meta, apps, weeks).
+  const nav = await loadNavModel();
+
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans antialiased`}>
-        {children}
+        <SkipLink />
+        <div className="lg:flex">
+          <Sidebar nav={nav} />
+          <div className="min-w-0 flex-1">
+            <MobileHeader nav={nav} />
+            {/* tabIndex -1 lets the skip link move focus here. */}
+            <main
+              id="main"
+              tabIndex={-1}
+              className="px-4 pt-4 pb-12 outline-none lg:px-6 lg:pt-8"
+            >
+              {children}
+            </main>
+          </div>
+        </div>
       </body>
     </html>
   );
