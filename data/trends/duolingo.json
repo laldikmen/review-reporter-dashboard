@@ -1,0 +1,191 @@
+{
+ "app": "duolingo",
+ "weeks": [
+  {
+   "week_start": "2026-11-23",
+   "reviews": 700,
+   "categories": [
+    {
+     "category": "praise",
+     "n": 487,
+     "share_pct": 70,
+     "high": 0
+    },
+    {
+     "category": "core_experience",
+     "n": 46,
+     "share_pct": 7,
+     "high": 1
+    },
+    {
+     "category": "monetization",
+     "n": 42,
+     "share_pct": 6,
+     "high": 11
+    },
+    {
+     "category": "feature_request",
+     "n": 33,
+     "share_pct": 5,
+     "high": 0
+    },
+    {
+     "category": "other",
+     "n": 27,
+     "share_pct": 4,
+     "high": 0
+    },
+    {
+     "category": "ads",
+     "n": 26,
+     "share_pct": 4,
+     "high": 0
+    },
+    {
+     "category": "bug_crash",
+     "n": 25,
+     "share_pct": 4,
+     "high": 11
+    },
+    {
+     "category": "ux_design",
+     "n": 10,
+     "share_pct": 1,
+     "high": 0
+    },
+    {
+     "category": "account_access",
+     "n": 3,
+     "share_pct": 0,
+     "high": 3
+    },
+    {
+     "category": "performance",
+     "n": 1,
+     "share_pct": 0,
+     "high": 0
+    }
+   ]
+  },
+  {
+   "week_start": "2026-11-30",
+   "reviews": 1290,
+   "categories": [
+    {
+     "category": "praise",
+     "n": 899,
+     "share_pct": 70,
+     "high": 0
+    },
+    {
+     "category": "bug_crash",
+     "n": 81,
+     "share_pct": 6,
+     "high": 50
+    },
+    {
+     "category": "feature_request",
+     "n": 73,
+     "share_pct": 6,
+     "high": 1
+    },
+    {
+     "category": "core_experience",
+     "n": 71,
+     "share_pct": 6,
+     "high": 0
+    },
+    {
+     "category": "monetization",
+     "n": 59,
+     "share_pct": 5,
+     "high": 14
+    },
+    {
+     "category": "other",
+     "n": 52,
+     "share_pct": 4,
+     "high": 0
+    },
+    {
+     "category": "ads",
+     "n": 33,
+     "share_pct": 3,
+     "high": 1
+    },
+    {
+     "category": "ux_design",
+     "n": 17,
+     "share_pct": 1,
+     "high": 0
+    },
+    {
+     "category": "performance",
+     "n": 5,
+     "share_pct": 0,
+     "high": 0
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-07",
+   "reviews": 300,
+   "categories": [
+    {
+     "category": "praise",
+     "n": 243,
+     "share_pct": 81,
+     "high": 0
+    },
+    {
+     "category": "feature_request",
+     "n": 18,
+     "share_pct": 6,
+     "high": 0
+    },
+    {
+     "category": "core_experience",
+     "n": 10,
+     "share_pct": 3,
+     "high": 0
+    },
+    {
+     "category": "bug_crash",
+     "n": 9,
+     "share_pct": 3,
+     "high": 3
+    },
+    {
+     "category": "monetization",
+     "n": 8,
+     "share_pct": 3,
+     "high": 1
+    },
+    {
+     "category": "other",
+     "n": 6,
+     "share_pct": 2,
+     "high": 1
+    },
+    {
+     "category": "ads",
+     "n": 4,
+     "share_pct": 1,
+     "high": 0
+    },
+    {
+     "category": "performance",
+     "n": 1,
+     "share_pct": 0,
+     "high": 0
+    },
+    {
+     "category": "ux_design",
+     "n": 1,
+     "share_pct": 0,
+     "high": 0
+    }
+   ]
+  }
+ ]
+}

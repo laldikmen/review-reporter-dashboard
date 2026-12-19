@@ -1,0 +1,31 @@
+{
+ "exported_at": "2026-12-19T11:48:30.846259+00:00",
+ "as_of": "2026-12-14T08:05:00+00:00",
+ "label_model": "claude-haiku-5-5",
+ "prompt_version": "v2",
+ "reviews": 5431,
+ "labeled_reviews": 5431,
+ "categories": {
+  "bug_crash": "The app crashes, freezes, fails to load, shows network or connection errors, or something is clearly broken. Includes progress lost because of a bug or an update.",
+  "performance": "Slowness, lag, battery drain, overheating, large download size. Network or connection errors are bug_crash, not performance.",
+  "monetization": "Prices, subscriptions, in-app purchases, pay-to-win, refunds, billing problems.",
+  "ads": "Too many ads, intrusive ads, ads that break the experience.",
+  "ux_design": "Confusing navigation, layout, onboarding, notifications, accessibility.",
+  "core_experience": "Complaints or specific criticism of the main content itself - gameplay and balance for games, how the core features work for other apps. Positive comments about the content are praise; asking for new content or features is feature_request.",
+  "feature_request": "Asks for something new or for something removed to come back, including more or different content. When a review asks for something, this wins over core_experience. Asking for a fix to something broken is not a feature request.",
+  "account_access": "Login, sign-up, verification, account bans or locks. Includes progress lost through a ban, logout or account problem; progress lost because of a bug is bug_crash.",
+  "support": "Customer service quality or responsiveness.",
+  "praise": "Mainly positive with no specific complaint or request, including positive comments about the content (lessons, gameplay, features) and very short positive reviews such as \"Good\" or \"Nice app\".",
+  "other": "Spam, off-topic, or too vague to classify. Short positive reviews are praise, not other."
+ },
+ "alert_rule": {
+  "alpha": 0.05,
+  "min_increase_pts": 3,
+  "min_count": 5,
+  "not_alerted": [
+   "feature_request",
+   "other",
+   "praise"
+  ]
+ }
+}

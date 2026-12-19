@@ -1,0 +1,98 @@
+[
+ {
+  "id": "clash-royale",
+  "name": "Clash Royale",
+  "category": "game",
+  "reviews": 1801,
+  "stores": [
+   {
+    "store": "apple",
+    "reviews": 636,
+    "avg_rating": 2.75,
+    "first_review": "2026-11-13",
+    "last_review": "2026-12-04"
+   },
+   {
+    "store": "play",
+    "reviews": 1165,
+    "avg_rating": 3.05,
+    "first_review": "2026-11-19",
+    "last_review": "2026-12-13"
+   }
+  ],
+  "last_7_days": {
+   "reviews": 296,
+   "avg_rating": 2.97,
+   "low_rating_share_pct": 46,
+   "top_problem": {
+    "category": "monetization",
+    "n": 52,
+    "share_pct": 18
+   }
+  }
+ },
+ {
+  "id": "duolingo",
+  "name": "Duolingo",
+  "category": "education",
+  "reviews": 2290,
+  "stores": [
+   {
+    "store": "apple",
+    "reviews": 600,
+    "avg_rating": 3.9,
+    "first_review": "2026-11-24",
+    "last_review": "2026-12-03"
+   },
+   {
+    "store": "play",
+    "reviews": 1690,
+    "avg_rating": 4.44,
+    "first_review": "2026-11-25",
+    "last_review": "2026-12-13"
+   }
+  ],
+  "last_7_days": {
+   "reviews": 300,
+   "avg_rating": 4.47,
+   "low_rating_share_pct": 8,
+   "top_problem": {
+    "category": "core_experience",
+    "n": 10,
+    "share_pct": 3
+   }
+  }
+ },
+ {
+  "id": "revolut",
+  "name": "Revolut",
+  "category": "finance",
+  "reviews": 1340,
+  "stores": [
+   {
+    "store": "apple",
+    "reviews": 394,
+    "avg_rating": 4.56,
+    "first_review": "2026-10-23",
+    "last_review": "2026-12-03"
+   },
+   {
+    "store": "play",
+    "reviews": 946,
+    "avg_rating": 3.64,
+    "first_review": "2026-11-15",
+    "last_review": "2026-12-13"
+   }
+  ],
+  "last_7_days": {
+   "reviews": 173,
+   "avg_rating": 3.6,
+   "low_rating_share_pct": 31,
+   "top_problem": {
+    "category": "account_access",
+    "n": 29,
+    "share_pct": 17
+   }
+  }
+ }
+]

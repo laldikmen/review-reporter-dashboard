@@ -1,0 +1,1428 @@
+{
+ "generated_at": "2026-12-04T18:14:00+00:00",
+ "label_model": null,
+ "prompt_version": null,
+ "headline": "Duolingo iOS 7.150.0 launch crashes and Clash Royale login and trophy problems after 17.456 lead a week of high-severity complaints, while Revolut sees verification and fee-transparency pain",
+ "alerts": [],
+ "comparisons_tested": null,
+ "findings": [
+  {
+   "statement": "Clash Royale players on the 17.456 update report being unable to log in or get past the loading screen, and account_access has 12 of its 13 reviews flagged high severity.",
+   "quotes": [
+    "after update cannot log in",
+    "after update game is not loading, stuck at 98"
+   ],
+   "review_ids": [
+    "play:36329684-0b50-4056-a490-4c7dc5b0804c",
+    "play:6a9ba3b3-69fc-42c1-b55e-265e8cd295c5"
+   ],
+   "reviews": [
+    {
+     "review_id": "play:36329684-0b50-4056-a490-4c7dc5b0804c",
+     "app": "clash-royale",
+     "store": "play",
+     "rating": 1,
+     "app_version": "3.6.1",
+     "created_at": "2026-12-03T11:11:07+00:00",
+     "category": "account_access",
+     "severity": "high"
+    },
+    {
+     "review_id": "play:6a9ba3b3-69fc-42c1-b55e-265e8cd295c5",
+     "app": "clash-royale",
+     "store": "play",
+     "rating": 1,
+     "app_version": "17.456.261206",
+     "created_at": "2026-12-03T19:01:54+00:00",
+     "category": "bug_crash",
+     "severity": "high"
+    }
+   ]
+  },
+  {
+   "statement": "Clash Royale players say their trophies were removed with no explanation, so check the trophy adjustment and ban flows and communicate the change.",
+   "quotes": [
+    "What happened to our trophies ☹️",
+    "they just took 1,300 trophies from me without a reason!"
+   ],
+   "review_ids": [
+    "apple:14863530086",
+    "apple:14860810851"
+   ],
+   "reviews": [
+    {
+     "review_id": "apple:14863530086",
+     "app": "clash-royale",
+     "store": "apple",
+     "rating": 1,
+     "app_version": "17.456.261206",
+     "created_at": "2026-12-02T19:34:57+00:00",
+     "category": "bug_crash",
+     "severity": "high"
+    },
+    {
+     "review_id": "apple:14860810851",
+     "app": "clash-royale",
+     "store": "apple",
+     "rating": 1,
+     "app_version": "17.456.261206",
+     "created_at": "2026-12-02T04:36:15+00:00",
+     "category": "account_access",
+     "severity": "high"
+    }
+   ]
+  },
+  {
+   "statement": "Revolut 10.157.3 on Android is flagging healthy devices as unsupported, and 24 of 27 account_access reviews this week are high severity, including document scans that fail during onboarding.",
+   "quotes": [
+    "latest update BROKE THE APP for many android phones please FIX IMMEDIATELY",
+    "Tried to scan my documents around 20 times"
+   ],
+   "review_ids": [
+    "play:360d7c6c-08de-4110-b852-1c156b82e47c",
+    "play:2704b225-ff55-44b0-a1ed-f2d9613c254c"
+   ],
+   "reviews": [
+    {
+     "review_id": "play:360d7c6c-08de-4110-b852-1c156b82e47c",
+     "app": "revolut",
+     "store": "play",
+     "rating": 5,
+     "app_version": "10.157.3",
+     "created_at": "2026-12-02T16:19:38+00:00",
+     "category": "bug_crash",
+     "severity": "high"
+    },
+    {
+     "review_id": "play:2704b225-ff55-44b0-a1ed-f2d9613c254c",
+     "app": "revolut",
+     "store": "play",
+     "rating": 1,
+     "app_version": "10.158",
+     "created_at": "2026-12-03T17:29:12+00:00",
+     "category": "account_access",
+     "severity": "high"
+    }
+   ]
+  },
+  {
+   "statement": "Revolut monetization complaints (19 vs 14 last week) center on fees that users did not see before confirming, so show card top-up and crypto fees before the confirm step.",
+   "quotes": [
+    "This fee was not visible whatsoever until after I confirmed the transfer",
+    "They charged me a fee for this transaction."
+   ],
+   "review_ids": [
+    "play:a28c1828-e88d-458b-99d2-e9bd549bc959",
+    "play:708c8fb7-2464-4f9d-8c54-8fe7b56492d7"
+   ],
+   "reviews": [
+    {
+     "review_id": "play:a28c1828-e88d-458b-99d2-e9bd549bc959",
+     "app": "revolut",
+     "store": "play",
+     "rating": 1,
+     "app_version": "10.157.3",
+     "created_at": "2026-12-02T00:12:41+00:00",
+     "category": "monetization",
+     "severity": "high"
+    },
+    {
+     "review_id": "play:708c8fb7-2464-4f9d-8c54-8fe7b56492d7",
+     "app": "revolut",
+     "store": "play",
+     "rating": 1,
+     "app_version": null,
+     "created_at": "2026-12-03T13:30:51+00:00",
+     "category": "monetization",
+     "severity": "high"
+    }
+   ]
+  },
+  {
+   "statement": "Duolingo has 11 high-severity monetization reviews about unwanted charges and no way to reach support, which raises refund and trust risk.",
+   "quotes": [
+    "Duolingo apparently has no customer service",
+    "they will steal 100$ from any card linked to your Google pay"
+   ],
+   "review_ids": [
+    "apple:14865066410",
+    "play:300fd130-6b04-48fa-9f3f-c69a5e1a27f5"
+   ],
+   "reviews": [
+    {
+     "review_id": "apple:14865066410",
+     "app": "duolingo",
+     "store": "apple",
+     "rating": 1,
+     "app_version": "7.150.0",
+     "created_at": "2026-12-03T04:40:05+00:00",
+     "category": "monetization",
+     "severity": "high"
+    },
+    {
+     "review_id": "play:300fd130-6b04-48fa-9f3f-c69a5e1a27f5",
+     "app": "duolingo",
+     "store": "play",
+     "rating": 1,
+     "app_version": "5.160.7",
+     "created_at": "2026-12-03T17:44:08+00:00",
+     "category": "monetization",
+     "severity": "high"
+    }
+   ]
+  }
+ ],
+ "claims_kept": 5,
+ "claims_dropped": 1,
+ "categories": [
+  {
+   "app": "clash-royale",
+   "category": "praise",
+   "this_week": 232,
+   "last_week": 154,
+   "high_this_week": 0,
+   "this_share_pct": 38,
+   "last_share_pct": 35,
+   "change_pts": 4
+  },
+  {
+   "app": "clash-royale",
+   "category": "core_experience",
+   "this_week": 125,
+   "last_week": 112,
+   "high_this_week": 1,
+   "this_share_pct": 21,
+   "last_share_pct": 25,
+   "change_pts": -4
+  },
+  {
+   "app": "clash-royale",
+   "category": "monetization",
+   "this_week": 99,
+   "last_week": 73,
+   "high_this_week": 4,
+   "this_share_pct": 16,
+   "last_share_pct": 16,
+   "change_pts": 0
+  },
+  {
+   "app": "clash-royale",
+   "category": "other",
+   "this_week": 72,
+   "last_week": 51,
+   "high_this_week": 1,
+   "this_share_pct": 12,
+   "last_share_pct": 11,
+   "change_pts": 0
+  },
+  {
+   "app": "clash-royale",
+   "category": "bug_crash",
+   "this_week": 26,
+   "last_week": 23,
+   "high_this_week": 10,
+   "this_share_pct": 4,
+   "last_share_pct": 5,
+   "change_pts": -1
+  },
+  {
+   "app": "clash-royale",
+   "category": "feature_request",
+   "this_week": 20,
+   "last_week": 9,
+   "high_this_week": 0,
+   "this_share_pct": 3,
+   "last_share_pct": 2,
+   "change_pts": 1
+  },
+  {
+   "app": "clash-royale",
+   "category": "account_access",
+   "this_week": 13,
+   "last_week": 9,
+   "high_this_week": 12,
+   "this_share_pct": 2,
+   "last_share_pct": 2,
+   "change_pts": 0
+  },
+  {
+   "app": "clash-royale",
+   "category": "ux_design",
+   "this_week": 7,
+   "last_week": 3,
+   "high_this_week": 0,
+   "this_share_pct": 1,
+   "last_share_pct": 1,
+   "change_pts": 0
+  },
+  {
+   "app": "clash-royale",
+   "category": "performance",
+   "this_week": 6,
+   "last_week": 11,
+   "high_this_week": 1,
+   "this_share_pct": 1,
+   "last_share_pct": 2,
+   "change_pts": -1
+  },
+  {
+   "app": "clash-royale",
+   "category": "support",
+   "this_week": 4,
+   "last_week": 0,
+   "high_this_week": 0,
+   "this_share_pct": 1,
+   "last_share_pct": 0,
+   "change_pts": 1
+  },
+  {
+   "app": "duolingo",
+   "category": "praise",
+   "this_week": 437,
+   "last_week": 481,
+   "high_this_week": 0,
+   "this_share_pct": 63,
+   "last_share_pct": 69,
+   "change_pts": -5
+  },
+  {
+   "app": "duolingo",
+   "category": "core_experience",
+   "this_week": 52,
+   "last_week": 48,
+   "high_this_week": 0,
+   "this_share_pct": 8,
+   "last_share_pct": 7,
+   "change_pts": 1
+  },
+  {
+   "app": "duolingo",
+   "category": "bug_crash",
+   "this_week": 47,
+   "last_week": 25,
+   "high_this_week": 37,
+   "this_share_pct": 7,
+   "last_share_pct": 4,
+   "change_pts": 3
+  },
+  {
+   "app": "duolingo",
+   "category": "feature_request",
+   "this_week": 47,
+   "last_week": 24,
+   "high_this_week": 1,
+   "this_share_pct": 7,
+   "last_share_pct": 3,
+   "change_pts": 3
+  },
+  {
+   "app": "duolingo",
+   "category": "monetization",
+   "this_week": 39,
+   "last_week": 45,
+   "high_this_week": 11,
+   "this_share_pct": 6,
+   "last_share_pct": 6,
+   "change_pts": -1
+  },
+  {
+   "app": "duolingo",
+   "category": "ads",
+   "this_week": 27,
+   "last_week": 26,
+   "high_this_week": 0,
+   "this_share_pct": 4,
+   "last_share_pct": 4,
+   "change_pts": 0
+  },
+  {
+   "app": "duolingo",
+   "category": "other",
+   "this_week": 24,
+   "last_week": 32,
+   "high_this_week": 0,
+   "this_share_pct": 3,
+   "last_share_pct": 5,
+   "change_pts": -1
+  },
+  {
+   "app": "duolingo",
+   "category": "ux_design",
+   "this_week": 11,
+   "last_week": 13,
+   "high_this_week": 0,
+   "this_share_pct": 2,
+   "last_share_pct": 2,
+   "change_pts": 0
+  },
+  {
+   "app": "duolingo",
+   "category": "account_access",
+   "this_week": 5,
+   "last_week": 5,
+   "high_this_week": 4,
+   "this_share_pct": 1,
+   "last_share_pct": 1,
+   "change_pts": 0
+  },
+  {
+   "app": "duolingo",
+   "category": "performance",
+   "this_week": 1,
+   "last_week": 1,
+   "high_this_week": 0,
+   "this_share_pct": 0,
+   "last_share_pct": 0,
+   "change_pts": 0
+  },
+  {
+   "app": "revolut",
+   "category": "praise",
+   "this_week": 158,
+   "last_week": 222,
+   "high_this_week": 0,
+   "this_share_pct": 56,
+   "last_share_pct": 61,
+   "change_pts": -5
+  },
+  {
+   "app": "revolut",
+   "category": "account_access",
+   "this_week": 27,
+   "last_week": 47,
+   "high_this_week": 24,
+   "this_share_pct": 10,
+   "last_share_pct": 13,
+   "change_pts": -3
+  },
+  {
+   "app": "revolut",
+   "category": "bug_crash",
+   "this_week": 23,
+   "last_week": 25,
+   "high_this_week": 21,
+   "this_share_pct": 8,
+   "last_share_pct": 7,
+   "change_pts": 1
+  },
+  {
+   "app": "revolut",
+   "category": "other",
+   "this_week": 22,
+   "last_week": 19,
+   "high_this_week": 0,
+   "this_share_pct": 8,
+   "last_share_pct": 5,
+   "change_pts": 3
+  },
+  {
+   "app": "revolut",
+   "category": "monetization",
+   "this_week": 19,
+   "last_week": 14,
+   "high_this_week": 7,
+   "this_share_pct": 7,
+   "last_share_pct": 4,
+   "change_pts": 3
+  },
+  {
+   "app": "revolut",
+   "category": "support",
+   "this_week": 10,
+   "last_week": 14,
+   "high_this_week": 2,
+   "this_share_pct": 4,
+   "last_share_pct": 4,
+   "change_pts": 0
+  },
+  {
+   "app": "revolut",
+   "category": "core_experience",
+   "this_week": 9,
+   "last_week": 8,
+   "high_this_week": 2,
+   "this_share_pct": 3,
+   "last_share_pct": 2,
+   "change_pts": 1
+  },
+  {
+   "app": "revolut",
+   "category": "feature_request",
+   "this_week": 6,
+   "last_week": 5,
+   "high_this_week": 1,
+   "this_share_pct": 2,
+   "last_share_pct": 1,
+   "change_pts": 1
+  },
+  {
+   "app": "revolut",
+   "category": "ux_design",
+   "this_week": 5,
+   "last_week": 8,
+   "high_this_week": 1,
+   "this_share_pct": 2,
+   "last_share_pct": 2,
+   "change_pts": 0
+  },
+  {
+   "app": "revolut",
+   "category": "performance",
+   "this_week": 2,
+   "last_week": 1,
+   "high_this_week": 0,
+   "this_share_pct": 1,
+   "last_share_pct": 0,
+   "change_pts": 0
+  }
+ ],
+ "versions": [
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "17.456.261206",
+   "newest": true,
+   "category": "praise",
+   "n": 97,
+   "share_pct": 36
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "17.456.261206",
+   "newest": true,
+   "category": "core_experience",
+   "n": 59,
+   "share_pct": 22
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "17.456.261206",
+   "newest": true,
+   "category": "monetization",
+   "n": 49,
+   "share_pct": 18
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "17.456.261206",
+   "newest": true,
+   "category": "other",
+   "n": 31,
+   "share_pct": 12
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "17.456.261206",
+   "newest": true,
+   "category": "feature_request",
+   "n": 16,
+   "share_pct": 6
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "17.456.261206",
+   "newest": true,
+   "category": "bug_crash",
+   "n": 6,
+   "share_pct": 2
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "17.456.261206",
+   "newest": true,
+   "category": "ux_design",
+   "n": 4,
+   "share_pct": 1
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "17.456.261206",
+   "newest": true,
+   "category": "performance",
+   "n": 3,
+   "share_pct": 1
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "17.456.261206",
+   "newest": true,
+   "category": "account_access",
+   "n": 2,
+   "share_pct": 1
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "16.635.7",
+   "newest": false,
+   "category": "core_experience",
+   "n": 124,
+   "share_pct": 37
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "16.635.7",
+   "newest": false,
+   "category": "monetization",
+   "n": 84,
+   "share_pct": 25
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "16.635.7",
+   "newest": false,
+   "category": "praise",
+   "n": 66,
+   "share_pct": 20
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "16.635.7",
+   "newest": false,
+   "category": "other",
+   "n": 30,
+   "share_pct": 9
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "16.635.7",
+   "newest": false,
+   "category": "feature_request",
+   "n": 13,
+   "share_pct": 4
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "16.635.7",
+   "newest": false,
+   "category": "bug_crash",
+   "n": 5,
+   "share_pct": 2
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "16.635.7",
+   "newest": false,
+   "category": "account_access",
+   "n": 4,
+   "share_pct": 1
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "16.635.7",
+   "newest": false,
+   "category": "ux_design",
+   "n": 4,
+   "share_pct": 1
+  },
+  {
+   "app": "clash-royale",
+   "store": "apple",
+   "app_version": "16.635.7",
+   "newest": false,
+   "category": "performance",
+   "n": 3,
+   "share_pct": 1
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "praise",
+   "n": 178,
+   "share_pct": 45
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "core_experience",
+   "n": 79,
+   "share_pct": 20
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "other",
+   "n": 46,
+   "share_pct": 12
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "monetization",
+   "n": 43,
+   "share_pct": 11
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "bug_crash",
+   "n": 26,
+   "share_pct": 7
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "performance",
+   "n": 10,
+   "share_pct": 3
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "account_access",
+   "n": 8,
+   "share_pct": 2
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "feature_request",
+   "n": 5,
+   "share_pct": 1
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "ux_design",
+   "n": 3,
+   "share_pct": 1
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "160635013",
+   "newest": true,
+   "category": "support",
+   "n": 1,
+   "share_pct": 0
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "praise",
+   "n": 45,
+   "share_pct": 41
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "monetization",
+   "n": 20,
+   "share_pct": 18
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "other",
+   "n": 14,
+   "share_pct": 13
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "core_experience",
+   "n": 13,
+   "share_pct": 12
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "bug_crash",
+   "n": 6,
+   "share_pct": 5
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "account_access",
+   "n": 3,
+   "share_pct": 3
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "feature_request",
+   "n": 3,
+   "share_pct": 3
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "support",
+   "n": 3,
+   "share_pct": 3
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "ux_design",
+   "n": 2,
+   "share_pct": 2
+  },
+  {
+   "app": "clash-royale",
+   "store": "play",
+   "app_version": "17.456.261206",
+   "newest": false,
+   "category": "performance",
+   "n": 1,
+   "share_pct": 1
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.150.0",
+   "newest": true,
+   "category": "praise",
+   "n": 126,
+   "share_pct": 42
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.150.0",
+   "newest": true,
+   "category": "bug_crash",
+   "n": 40,
+   "share_pct": 13
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.150.0",
+   "newest": true,
+   "category": "core_experience",
+   "n": 36,
+   "share_pct": 12
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.150.0",
+   "newest": true,
+   "category": "monetization",
+   "n": 27,
+   "share_pct": 9
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.150.0",
+   "newest": true,
+   "category": "ads",
+   "n": 24,
+   "share_pct": 8
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.150.0",
+   "newest": true,
+   "category": "feature_request",
+   "n": 24,
+   "share_pct": 8
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.150.0",
+   "newest": true,
+   "category": "other",
+   "n": 12,
+   "share_pct": 4
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.150.0",
+   "newest": true,
+   "category": "ux_design",
+   "n": 8,
+   "share_pct": 3
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.150.0",
+   "newest": true,
+   "category": "account_access",
+   "n": 3,
+   "share_pct": 1
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.149.2",
+   "newest": false,
+   "category": "praise",
+   "n": 165,
+   "share_pct": 55
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.149.2",
+   "newest": false,
+   "category": "monetization",
+   "n": 34,
+   "share_pct": 11
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.149.2",
+   "newest": false,
+   "category": "core_experience",
+   "n": 26,
+   "share_pct": 9
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.149.2",
+   "newest": false,
+   "category": "ads",
+   "n": 19,
+   "share_pct": 6
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.149.2",
+   "newest": false,
+   "category": "other",
+   "n": 17,
+   "share_pct": 6
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.149.2",
+   "newest": false,
+   "category": "feature_request",
+   "n": 15,
+   "share_pct": 5
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.149.2",
+   "newest": false,
+   "category": "bug_crash",
+   "n": 12,
+   "share_pct": 4
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.149.2",
+   "newest": false,
+   "category": "ux_design",
+   "n": 10,
+   "share_pct": 3
+  },
+  {
+   "app": "duolingo",
+   "store": "apple",
+   "app_version": "7.149.2",
+   "newest": false,
+   "category": "account_access",
+   "n": 2,
+   "share_pct": 1
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.107.4",
+   "newest": true,
+   "category": "praise",
+   "n": 172,
+   "share_pct": 83
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.107.4",
+   "newest": true,
+   "category": "core_experience",
+   "n": 9,
+   "share_pct": 4
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.107.4",
+   "newest": true,
+   "category": "feature_request",
+   "n": 9,
+   "share_pct": 4
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.107.4",
+   "newest": true,
+   "category": "other",
+   "n": 5,
+   "share_pct": 2
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.107.4",
+   "newest": true,
+   "category": "bug_crash",
+   "n": 4,
+   "share_pct": 2
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.107.4",
+   "newest": true,
+   "category": "monetization",
+   "n": 4,
+   "share_pct": 2
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.107.4",
+   "newest": true,
+   "category": "ads",
+   "n": 3,
+   "share_pct": 1
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.107.4",
+   "newest": true,
+   "category": "account_access",
+   "n": 2,
+   "share_pct": 1
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.106.7",
+   "newest": false,
+   "category": "praise",
+   "n": 177,
+   "share_pct": 76
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.106.7",
+   "newest": false,
+   "category": "core_experience",
+   "n": 13,
+   "share_pct": 6
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.106.7",
+   "newest": false,
+   "category": "feature_request",
+   "n": 11,
+   "share_pct": 5
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.106.7",
+   "newest": false,
+   "category": "monetization",
+   "n": 11,
+   "share_pct": 5
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.106.7",
+   "newest": false,
+   "category": "bug_crash",
+   "n": 7,
+   "share_pct": 3
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.106.7",
+   "newest": false,
+   "category": "other",
+   "n": 6,
+   "share_pct": 3
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.106.7",
+   "newest": false,
+   "category": "ads",
+   "n": 4,
+   "share_pct": 2
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.106.7",
+   "newest": false,
+   "category": "account_access",
+   "n": 2,
+   "share_pct": 1
+  },
+  {
+   "app": "duolingo",
+   "store": "play",
+   "app_version": "6.106.7",
+   "newest": false,
+   "category": "ux_design",
+   "n": 1,
+   "share_pct": 0
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "praise",
+   "n": 18,
+   "share_pct": 62
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "account_access",
+   "n": 3,
+   "share_pct": 10
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "monetization",
+   "n": 2,
+   "share_pct": 7
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "other",
+   "n": 2,
+   "share_pct": 7
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "support",
+   "n": 2,
+   "share_pct": 7
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "core_experience",
+   "n": 1,
+   "share_pct": 3
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "ux_design",
+   "n": 1,
+   "share_pct": 3
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.156",
+   "newest": false,
+   "category": "praise",
+   "n": 90,
+   "share_pct": 78
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.156",
+   "newest": false,
+   "category": "other",
+   "n": 9,
+   "share_pct": 8
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.156",
+   "newest": false,
+   "category": "monetization",
+   "n": 6,
+   "share_pct": 5
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.156",
+   "newest": false,
+   "category": "core_experience",
+   "n": 4,
+   "share_pct": 3
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.156",
+   "newest": false,
+   "category": "account_access",
+   "n": 2,
+   "share_pct": 2
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.156",
+   "newest": false,
+   "category": "support",
+   "n": 2,
+   "share_pct": 2
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.156",
+   "newest": false,
+   "category": "ux_design",
+   "n": 2,
+   "share_pct": 2
+  },
+  {
+   "app": "revolut",
+   "store": "apple",
+   "app_version": "10.156",
+   "newest": false,
+   "category": "bug_crash",
+   "n": 1,
+   "share_pct": 1
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "praise",
+   "n": 11,
+   "share_pct": 44
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "account_access",
+   "n": 5,
+   "share_pct": 20
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "core_experience",
+   "n": 2,
+   "share_pct": 8
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "monetization",
+   "n": 2,
+   "share_pct": 8
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "other",
+   "n": 2,
+   "share_pct": 8
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "bug_crash",
+   "n": 1,
+   "share_pct": 4
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "performance",
+   "n": 1,
+   "share_pct": 4
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.158",
+   "newest": true,
+   "category": "ux_design",
+   "n": 1,
+   "share_pct": 4
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.157.3",
+   "newest": false,
+   "category": "praise",
+   "n": 51,
+   "share_pct": 49
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.157.3",
+   "newest": false,
+   "category": "account_access",
+   "n": 11,
+   "share_pct": 11
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.157.3",
+   "newest": false,
+   "category": "bug_crash",
+   "n": 11,
+   "share_pct": 11
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.157.3",
+   "newest": false,
+   "category": "monetization",
+   "n": 11,
+   "share_pct": 11
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.157.3",
+   "newest": false,
+   "category": "other",
+   "n": 7,
+   "share_pct": 7
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.157.3",
+   "newest": false,
+   "category": "core_experience",
+   "n": 4,
+   "share_pct": 4
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.157.3",
+   "newest": false,
+   "category": "feature_request",
+   "n": 4,
+   "share_pct": 4
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.157.3",
+   "newest": false,
+   "category": "ux_design",
+   "n": 3,
+   "share_pct": 3
+  },
+  {
+   "app": "revolut",
+   "store": "play",
+   "app_version": "10.157.3",
+   "newest": false,
+   "category": "support",
+   "n": 2,
+   "share_pct": 2
+  }
+ ],
+ "week": "2026-12-04",
+ "source": "report_20261204_1814.md"
+}

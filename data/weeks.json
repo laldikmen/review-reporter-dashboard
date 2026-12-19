@@ -1,0 +1,34 @@
+[
+ {
+  "week": "2026-12-14",
+  "generated_at": "2026-12-14T08:05:00+00:00",
+  "headline": "Clash Royale login and loading failures grow on the newest version, Revolut account lockouts and closures rise, and Duolingo praise climbs",
+  "claims_kept": 6,
+  "claims_dropped": 0,
+  "alerts": 1
+ },
+ {
+  "week": "2026-12-07",
+  "generated_at": "2026-12-07T08:04:00+00:00",
+  "headline": "Clash Royale's newest version draws login and lag complaints, Duolingo bug reports (streak loss) rise, and Revolut monetization complaints grow",
+  "claims_kept": 6,
+  "claims_dropped": 0,
+  "alerts": 1
+ },
+ {
+  "week": "2026-12-05",
+  "generated_at": "2026-12-05T12:39:00+00:00",
+  "headline": "Clash Royale login and connection problems after the latest update, Duolingo streak bugs, and Revolut ID checks and fee complaints",
+  "claims_kept": 5,
+  "claims_dropped": 0,
+  "alerts": 1
+ },
+ {
+  "week": "2026-12-04",
+  "generated_at": "2026-12-04T18:14:00+00:00",
+  "headline": "Duolingo iOS 7.150.0 launch crashes and Clash Royale login and trophy problems after 17.456 lead a week of high-severity complaints, while Revolut sees verification and fee-transparency pain",
+  "claims_kept": 5,
+  "claims_dropped": 1,
+  "alerts": 0
+ }
+]

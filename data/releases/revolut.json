@@ -1,0 +1,222 @@
+{
+ "app": "revolut",
+ "comparisons_tested": 32,
+ "stores": [
+  {
+   "store": "apple",
+   "newest": {
+    "version": "10.158",
+    "reviews": 29
+   },
+   "previous": {
+    "version": "10.156",
+    "reviews": 116
+   },
+   "categories": [
+    {
+     "category": "praise",
+     "newest_n": 17,
+     "newest_pct": 59,
+     "previous_n": 95,
+     "previous_pct": 82,
+     "p_adjusted": null,
+     "p_text": null,
+     "is_alert": false
+    },
+    {
+     "category": "account_access",
+     "newest_n": 3,
+     "newest_pct": 10,
+     "previous_n": 1,
+     "previous_pct": 1,
+     "p_adjusted": 0.7854575002462326,
+     "p_text": "p = 0.785",
+     "is_alert": false
+    },
+    {
+     "category": "monetization",
+     "newest_n": 3,
+     "newest_pct": 10,
+     "previous_n": 7,
+     "previous_pct": 6,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "other",
+     "newest_n": 2,
+     "newest_pct": 7,
+     "previous_n": 7,
+     "previous_pct": 6,
+     "p_adjusted": null,
+     "p_text": null,
+     "is_alert": false
+    },
+    {
+     "category": "support",
+     "newest_n": 2,
+     "newest_pct": 7,
+     "previous_n": 3,
+     "previous_pct": 3,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "feature_request",
+     "newest_n": 1,
+     "newest_pct": 3,
+     "previous_n": 0,
+     "previous_pct": 0,
+     "p_adjusted": null,
+     "p_text": null,
+     "is_alert": false
+    },
+    {
+     "category": "ux_design",
+     "newest_n": 1,
+     "newest_pct": 3,
+     "previous_n": 2,
+     "previous_pct": 2,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "bug_crash",
+     "previous_n": 1,
+     "previous_pct": 1,
+     "newest_n": 0,
+     "newest_pct": 0,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    }
+   ]
+  },
+  {
+   "store": "play",
+   "newest": {
+    "version": "10.159",
+    "reviews": 106
+   },
+   "previous": {
+    "version": "10.158",
+    "reviews": 91
+   },
+   "categories": [
+    {
+     "category": "praise",
+     "newest_n": 59,
+     "newest_pct": 56,
+     "previous_n": 49,
+     "previous_pct": 54,
+     "p_adjusted": null,
+     "p_text": null,
+     "is_alert": false
+    },
+    {
+     "category": "account_access",
+     "newest_n": 14,
+     "newest_pct": 13,
+     "previous_n": 17,
+     "previous_pct": 19,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "monetization",
+     "newest_n": 8,
+     "newest_pct": 8,
+     "previous_n": 7,
+     "previous_pct": 8,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "feature_request",
+     "newest_n": 6,
+     "newest_pct": 6,
+     "previous_n": 1,
+     "previous_pct": 1,
+     "p_adjusted": null,
+     "p_text": null,
+     "is_alert": false
+    },
+    {
+     "category": "ux_design",
+     "newest_n": 5,
+     "newest_pct": 5,
+     "previous_n": 3,
+     "previous_pct": 3,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "other",
+     "newest_n": 4,
+     "newest_pct": 4,
+     "previous_n": 3,
+     "previous_pct": 3,
+     "p_adjusted": null,
+     "p_text": null,
+     "is_alert": false
+    },
+    {
+     "category": "support",
+     "newest_n": 4,
+     "newest_pct": 4,
+     "previous_n": 3,
+     "previous_pct": 3,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "bug_crash",
+     "newest_n": 3,
+     "newest_pct": 3,
+     "previous_n": 6,
+     "previous_pct": 7,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "core_experience",
+     "newest_n": 2,
+     "newest_pct": 2,
+     "previous_n": 1,
+     "previous_pct": 1,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "ads",
+     "newest_n": 1,
+     "newest_pct": 1,
+     "previous_n": 0,
+     "previous_pct": 0,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "performance",
+     "previous_n": 1,
+     "previous_pct": 1,
+     "newest_n": 0,
+     "newest_pct": 0,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    }
+   ]
+  }
+ ]
+}
