@@ -1,8 +1,6 @@
-// Placeholder until Phase 4 builds the real Overview page.
-export default function Home() {
-  return (
-    <main className="p-8">
-      <h1 className="text-title font-semibold">Review Reporter</h1>
-    </main>
-  );
+// Rendering: static (SSG). Same data for everyone, and it changes once a week.
+import { PagePlaceholder } from "@/components/layout/page-placeholder";
+
+export default function OverviewPage() {
+  return <PagePlaceholder title="Overview" />;
 }
