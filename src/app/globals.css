@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens from the Figma file (see the style guide frame).
+ * The CSS variable names match the Figma variables one to one:
+ * Figma "card-2" is var(--card2), "border" is var(--line), and so on.
+ * The app is dark only, so there is no light theme here.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Surfaces and text */
+  --bg: #07070a; /* page background */
+  --panel: #111118; /* sidebar, inputs, table header */
+  --card: #16161d; /* cards (with 1px --line border) */
+  --card2: #1e1e27; /* quotes, chips, raised */
+  --line: #26262f; /* border */
+  --line2: #33333f; /* border-strong */
+  --text: #f4f4f6; /* 16.4:1 on card */
+  --muted: #a3a3b2; /* 7.2:1 on card, 6.6:1 on card-2 */
+  --accent: #a78bfa; /* links, primary button, focus ring; 6.6:1 */
+  --accent-ink: #0b0b10; /* text on accent and on pastel tiles */
+
+  /* Highlight tiles: KPIs only, never status. Dark ink only. */
+  --yellow: #fde68a;
+  --orange: #fdba74;
+  --purple: #c4b5fd;
+  --green: #bef264;
+  --blue: #93c5fd;
+
+  /* Status: always shown with an icon and a word, never color alone */
+  --high-fg: #ff9b91;
+  --high-bg: #3b1715;
+  --medium-fg: #fcd34d;
+  --medium-bg: #3a2d0b;
+  --low-fg: #c9ccd6;
+  --low-bg: #2a2a35;
+  --verified-fg: #86efac;
+  --verified-bg: #0f3020;
+
+  /* Radius: round everywhere */
+  --r-input: 16px;
+  --r-quote: 20px;
+  --r-card: 24px;
+  --r-tile: 28px;
+  --r-pill: 999px;
 }
 
+/*
+ * Tailwind theme. "inline" makes the utilities use var(--bg) etc. directly,
+ * so classes like bg-card, text-muted, border-line and rounded-card all read
+ * the tokens above. Spacing needs no tokens: Tailwind's default 4px step
+ * (p-1 = 4px, p-2 = 8px ... p-12 = 48px) is the Figma spacing scale.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-card2: var(--card2);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-tile-yellow: var(--yellow);
+  --color-tile-orange: var(--orange);
+  --color-tile-purple: var(--purple);
+  --color-tile-green: var(--green);
+  --color-tile-blue: var(--blue);
+
+  --color-high-fg: var(--high-fg);
+  --color-high-bg: var(--high-bg);
+  --color-medium-fg: var(--medium-fg);
+  --color-medium-bg: var(--medium-bg);
+  --color-low-fg: var(--low-fg);
+  --color-low-bg: var(--low-bg);
+  --color-verified-fg: var(--verified-fg);
+  --color-verified-bg: var(--verified-bg);
+
+  --radius-input: var(--r-input);
+  --radius-quote: var(--r-quote);
+  --radius-card: var(--r-card);
+  --radius-tile: var(--r-tile);
+  --radius-pill: var(--r-pill);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (size / line height in px from the style guide) */
+  --text-kpi: 3.25rem; /* 52 / 60 */
+  --text-kpi--line-height: 3.75rem;
+  --text-title: 2rem; /* 32 */
+  --text-title--line-height: 2.5rem;
+  --text-section: 1.5rem; /* 24 */
+  --text-section--line-height: 2rem;
+  --text-card-title: 1.125rem; /* 18 */
+  --text-card-title--line-height: 1.5rem;
+  --text-body: 1rem; /* 16 / 24 */
+  --text-body--line-height: 1.5rem;
+  --text-ui: 0.875rem; /* 14 / 20, UI and tables */
+  --text-ui--line-height: 1.25rem;
+  --text-caption: 0.75rem; /* 12 / 16 */
+  --text-caption--line-height: 1rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
 }
