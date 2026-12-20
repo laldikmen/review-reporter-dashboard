@@ -112,6 +112,8 @@ export function Rating({
   value: number;
   className?: string;
 }) {
+  // Averages keep two decimals (3.60, not 3.6); star ratings are whole.
+  const shown = Number.isInteger(value) ? String(value) : value.toFixed(2);
   return (
     <span
       className={`inline-flex items-center gap-1 font-semibold text-text ${className}`}
@@ -122,8 +124,8 @@ export function Rating({
         fill="currentColor"
         strokeWidth={0}
       />
-      <span aria-hidden="true">{value}</span>
-      <span className="sr-only">Rated {value} of 5</span>
+      <span aria-hidden="true">{shown}</span>
+      <span className="sr-only">Rated {shown} of 5</span>
     </span>
   );
 }
