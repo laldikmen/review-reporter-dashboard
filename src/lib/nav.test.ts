@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  appInitials,
-  ariaCurrent,
-  formatDate,
-  isPipelineHealthy,
-  modelLabel,
-} from "./nav";
+import { formatDate } from "./format";
+import { appInitials, ariaCurrent, isPipelineHealthy, modelLabel } from "./nav";
 
 describe("ariaCurrent", () => {
   it('is "page" only for the exact page', () => {

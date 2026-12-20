@@ -66,17 +66,41 @@ function formatIssues(issues: readonly z.core.$ZodIssue[]): string {
 }
 
 /**
+ * Files already read, by full path. The data only changes with a new deploy,
+ * so each file is read and validated once per server process instead of on
+ * every request (reviews.json alone is 2 MB). In `pnpm dev`, restart the
+ * server after replacing files in data/.
+ */
+const cache = new Map<string, Promise<unknown>>();
+
+/**
  * Reads data/<file>, parses it as JSON and validates it with `schema`.
  * Returns the typed data, or throws a DataFileError.
  */
-export async function readDataFile<S extends z.ZodType>(
+export function readDataFile<S extends z.ZodType>(
   file: string,
   schema: S,
   dataDir: string = DATA_DIR,
 ): Promise<z.infer<S>> {
+  const fullPath = path.join(dataDir, file);
+  const cached = cache.get(fullPath);
+  if (cached) return cached as Promise<z.infer<S>>;
+
+  const result = readAndValidate(file, fullPath, schema);
+  cache.set(fullPath, result);
+  // Don't keep a failure: the next call should try again.
+  result.catch(() => cache.delete(fullPath));
+  return result;
+}
+
+async function readAndValidate<S extends z.ZodType>(
+  file: string,
+  fullPath: string,
+  schema: S,
+): Promise<z.infer<S>> {
   let text: string;
   try {
-    text = await readFile(path.join(dataDir, file), "utf8");
+    text = await readFile(fullPath, "utf8");
   } catch (error) {
     throw new DataFileError(file, "could not be read", { cause: error });
   }

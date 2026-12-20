@@ -3,9 +3,9 @@
  * components get the result as props instead of importing this.
  */
 import { loadApps, loadMeta, loadWeeks } from "./data";
+import { formatDate } from "./format";
 import {
   appInitials,
-  formatDate,
   isPipelineHealthy,
   modelLabel,
   PIPELINE_SCHEDULE,

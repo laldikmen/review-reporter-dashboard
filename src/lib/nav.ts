@@ -71,16 +71,6 @@ export function modelLabel(modelId: string): string {
   return `Claude ${family[0]?.toUpperCase()}${family.slice(1)}`;
 }
 
-/** "2026-12-14T08:05:00+00:00" -> "14 Dec 2026" (always in UTC). */
-export function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(iso));
-}
-
 /** Healthy if the newest report was at most MAX_REPORT_AGE_DAYS old at export time. */
 export function isPipelineHealthy(asOf: string, exportedAt: string): boolean {
   const ageMs = new Date(exportedAt).getTime() - new Date(asOf).getTime();
