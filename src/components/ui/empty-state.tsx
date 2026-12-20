@@ -11,7 +11,7 @@ export function StateCard({
 }: {
   icon?: LucideIcon;
   tone?: "accent" | "high";
-  title: string;
+  title: React.ReactNode;
   headingLevel?: 1 | 2;
   children?: React.ReactNode;
   actions?: React.ReactNode;
