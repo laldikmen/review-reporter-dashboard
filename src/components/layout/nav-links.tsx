@@ -31,8 +31,11 @@ const REPORTS: MainLink = {
   icon: FileText,
   matchNested: true,
 };
-// Not nested: on /apps/revolut the "Revolut" link is the current one, not "Apps".
 const APPS: MainLink = { href: "/apps", label: "Apps", icon: LayoutGrid };
+// In the sidebar, "Apps" stays highlighted on an app page (the app link is
+// bold below it), as in the Figma app frame. The mobile menu lists apps
+// separately, so there only the app row is highlighted.
+const APPS_SECTION: MainLink = { ...APPS, matchNested: true };
 const REVIEWS: MainLink = { href: "/reviews", label: "Reviews", icon: Search };
 
 /** Pill styles shared by every nav link: highlighted when current. */
@@ -91,7 +94,7 @@ export function SidebarNav({ nav }: { nav: NavModel }) {
         <li>{mainLink(OVERVIEW)}</li>
         <li>{mainLink(REPORTS, nav.reportCount)}</li>
         <li>
-          {mainLink(APPS)}
+          {mainLink(APPS_SECTION)}
           <ul className="mt-0.5 -mb-0.5 flex flex-col">
             {nav.apps.map((app) => {
               const href = `/apps/${app.id}`;
@@ -101,7 +104,11 @@ export function SidebarNav({ nav }: { nav: NavModel }) {
                   <Link
                     href={href}
                     aria-current={current}
-                    className={`${linkBase} h-10 pr-3.5 pl-11.5 text-ui ${pill(current)}`}
+                    className={`${linkBase} h-10 border-transparent pr-3.5 pl-11.5 text-ui ${
+                      current
+                        ? "font-semibold text-text"
+                        : "text-muted hover:text-text"
+                    }`}
                   >
                     {app.name}
                   </Link>

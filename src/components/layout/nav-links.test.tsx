@@ -24,9 +24,15 @@ function currentState() {
 }
 
 describe.each([
-  ["sidebar", () => <SidebarNav nav={navFixture} />],
-  ["mobile menu", () => <MenuNav nav={navFixture} onNavigate={() => {}} />],
-])("%s: active link", (_, renderNav) => {
+  // On an app page, the sidebar marks "Apps" as the current section; the
+  // mobile menu, which lists apps on their own, does not.
+  ["sidebar", () => <SidebarNav nav={navFixture} />, "true"],
+  [
+    "mobile menu",
+    () => <MenuNav nav={navFixture} onNavigate={() => {}} />,
+    null,
+  ],
+])("%s: active link", (_, renderNav, appsSection) => {
   beforeEach(() => {
     navigation.pathname = "/";
   });
@@ -50,11 +56,11 @@ describe.each([
     expect(currentState()).toMatchObject({ "/": null, "/reports": "true" });
   });
 
-  it("marks the app, not the Apps link, on an app page", () => {
+  it("marks the app as the current page on an app page", () => {
     navigation.pathname = "/apps/revolut";
     render(renderNav());
     expect(currentState()).toMatchObject({
-      "/apps": null,
+      "/apps": appsSection,
       "/apps/revolut": "page",
       "/apps/duolingo": null,
     });
