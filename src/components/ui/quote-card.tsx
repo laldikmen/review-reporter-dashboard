@@ -7,13 +7,15 @@ import { Pill, Rating, SeverityBadge, VerifiedBadge } from "./badges";
 /**
  * One quote from a report, with the review it came from. "Verified" means
  * this site found the quote word for word in that review when it was built.
+ * Without `verified` (a review shown on its own, not a report quote) there is
+ * no badge and long text is cut to four lines.
  */
 export function QuoteCard({
   evidence,
   app,
   compact = false,
 }: {
-  evidence: QuoteEvidence;
+  evidence: Omit<QuoteEvidence, "verified"> & { verified?: boolean };
   /** Shows the app name and date on top (used outside a per-app section). */
   app?: { name: string; initials: string };
   compact?: boolean;
@@ -32,7 +34,9 @@ export function QuoteCard({
           )}
         </div>
       )}
-      <blockquote className={`text-body text-text ${app ? "pl-11" : ""}`}>
+      <blockquote
+        className={`text-body text-text ${app ? "pl-11" : ""} ${verified === undefined ? "line-clamp-4" : ""}`}
+      >
         <p>“{quote}”</p>
       </blockquote>
       <figcaption className={`mt-auto ${app ? "pl-11" : ""}`}>
@@ -47,11 +51,8 @@ export function QuoteCard({
         <div className="mt-3 flex items-center gap-2">
           {review && compact && <Rating value={review.rating} />}
           {review && <SeverityBadge severity={review.severity} />}
-          {verified ? (
-            <VerifiedBadge />
-          ) : (
-            <Pill tone="medium">Not found in review</Pill>
-          )}
+          {verified === true && <VerifiedBadge />}
+          {verified === false && <Pill tone="medium">Not found in review</Pill>}
           {review && !compact && (
             <code
               title={review.review_id}

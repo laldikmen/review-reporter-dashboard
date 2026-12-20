@@ -106,7 +106,9 @@ export function KpiCard({
       className="flex flex-col rounded-card border border-line bg-card p-5 lg:p-6"
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 className="text-ui text-muted">{label}</h2>
+        <h2 className="min-w-0 text-ui [overflow-wrap:anywhere] text-muted">
+          {label}
+        </h2>
         <span
           className={`grid size-10 shrink-0 place-items-center rounded-pill text-accent-ink ${ICON_BG[color]}`}
         >
