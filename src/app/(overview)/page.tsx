@@ -13,9 +13,12 @@ import Link from "next/link";
 
 import { AppAvatar } from "@/components/layout/logo";
 import { TopBar } from "@/components/layout/top-bar";
-import { CategoryBars } from "@/components/overview/category-bars";
+import { CategoryBarChart } from "@/components/charts/category-bar-chart";
+import { ChartPanel, Legend } from "@/components/charts/chart-panel";
+import { CHART } from "@/components/charts/chart-theme";
 import { WeekMenu } from "@/components/overview/week-menu";
 import { AlertBanner } from "@/components/ui/alert-banner";
+import { DataTable } from "@/components/ui/data-table";
 import {
   CategoryChip,
   Rating,
@@ -32,7 +35,12 @@ import {
   loadReviews,
   loadWeeks,
 } from "@/lib/data";
-import { formatDate, formatShortDate, storeLabel } from "@/lib/format";
+import {
+  formatCount,
+  formatDate,
+  formatShortDate,
+  storeLabel,
+} from "@/lib/format";
 import {
   categoryTotals,
   findingsByApp,
@@ -259,41 +267,53 @@ export default async function OverviewPage() {
           </div>
 
           {/* Reviews by category */}
-          <section
-            aria-labelledby="by-category"
-            className="rounded-card border border-line bg-card p-6 lg:p-8"
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h2
-                  id="by-category"
-                  className="text-section font-semibold text-text"
-                >
-                  Reviews by category
-                </h2>
-                <p className="text-ui text-muted max-lg:hidden">
-                  This week, all apps · share of reviews · count
-                </p>
-              </div>
-              <p className="flex items-center gap-4 text-ui text-muted max-lg:hidden">
-                <span className="flex items-center gap-1.5">
-                  <span
-                    aria-hidden="true"
-                    className="size-2.5 rounded-pill bg-accent"
-                  />{" "}
-                  problem
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span
-                    aria-hidden="true"
-                    className="size-2.5 rounded-pill bg-chart-context"
-                  />{" "}
-                  other
-                </span>
-              </p>
-            </div>
-            <CategoryBars totals={totals} />
-          </section>
+          <ChartPanel
+            headingId="by-category"
+            heading="Reviews by category"
+            subtitle={
+              <span className="max-lg:hidden">
+                This week, all apps · share of reviews · count
+              </span>
+            }
+            legend={
+              <Legend
+                items={[
+                  { label: "problem", color: CHART.accent },
+                  { label: "other", color: CHART.context },
+                ]}
+              />
+            }
+            chart={<CategoryBarChart totals={totals} />}
+            table={
+              <DataTable
+                caption="Reviews by category this week, all apps"
+                rows={totals}
+                rowKey={(total) => total.category}
+                columns={[
+                  {
+                    header: "Category",
+                    rowHeader: true,
+                    className: "font-mono text-ui",
+                    cell: (total) => total.category,
+                  },
+                  {
+                    header: "Share",
+                    align: "right",
+                    cell: (total) => `${total.sharePct}%`,
+                  },
+                  {
+                    header: "Reviews",
+                    align: "right",
+                    cell: (total) => formatCount(total.count),
+                  },
+                  {
+                    header: "Type",
+                    cell: (total) => (total.problem ? "problem" : "other"),
+                  },
+                ]}
+              />
+            }
+          />
 
           {/* Apps this week */}
           <section
@@ -303,89 +323,103 @@ export default async function OverviewPage() {
             <h2 id="apps-table" className="sr-only">
               Apps this week
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[40rem] text-left text-body">
-                <thead className="bg-panel text-ui text-muted">
-                  <tr>
-                    <th scope="col" className="px-6 py-4 font-medium">
-                      App
-                    </th>
-                    <th
-                      scope="col"
-                      className="px-4 py-4 text-right font-medium"
+            <DataTable
+              caption="Apps this week"
+              rows={apps}
+              rowKey={(app) => app.id}
+              columns={[
+                {
+                  header: "App",
+                  rowHeader: true,
+                  className: "font-semibold text-text",
+                  cell: (app) => (
+                    <Link
+                      href={`/apps/${app.id}`}
+                      className="flex items-center gap-3 hover:underline"
                     >
-                      Reviews
-                    </th>
-                    <th
-                      scope="col"
-                      className="px-4 py-4 text-right font-medium"
-                    >
-                      Avg rating
-                    </th>
-                    <th
-                      scope="col"
-                      className="px-4 py-4 text-right font-medium"
-                    >
-                      1–2 star
-                    </th>
-                    <th scope="col" className="px-4 py-4 font-medium">
-                      Top problem category
-                    </th>
-                    <th scope="col" className="w-12">
-                      <span className="sr-only">Open</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {apps.map((app) => {
-                    const week = app.last_7_days;
-                    return (
-                      <tr key={app.id} className="border-t border-line">
-                        <th
-                          scope="row"
-                          className="px-6 py-4 font-semibold text-text"
-                        >
-                          <Link
-                            href={`/apps/${app.id}`}
-                            className="flex items-center gap-3 hover:underline"
-                          >
-                            <AppAvatar initials={appInitials(app.name)} />
-                            {app.name}
-                          </Link>
-                        </th>
-                        <td className="px-4 py-4 text-right tabular-nums">
-                          {week.reviews}
-                        </td>
-                        <td className="px-4 py-4 text-right">
-                          <Rating
-                            value={week.avg_rating}
-                            className="justify-end tabular-nums"
-                          />
-                        </td>
-                        <td className="px-4 py-4 text-right tabular-nums">
-                          {week.low_rating_share_pct}%
-                        </td>
-                        <td className="px-4 py-4">
-                          <span className="flex items-center gap-2">
-                            <CategoryChip
-                              category={week.top_problem.category}
-                            />
-                            {week.top_problem.share_pct}%
-                          </span>
-                        </td>
-                        <td className="pr-6">
-                          <ChevronRight
-                            aria-hidden="true"
-                            className="size-5 text-muted"
-                            strokeWidth={1.8}
-                          />
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                      <AppAvatar initials={appInitials(app.name)} />
+                      {app.name}
+                    </Link>
+                  ),
+                },
+                {
+                  header: "Reviews",
+                  align: "right",
+                  cell: (app) => formatCount(app.last_7_days.reviews),
+                },
+                {
+                  header: "Avg rating",
+                  align: "right",
+                  cell: (app) => (
+                    <Rating
+                      value={app.last_7_days.avg_rating}
+                      className="justify-end tabular-nums"
+                    />
+                  ),
+                },
+                {
+                  header: "1–2 star",
+                  align: "right",
+                  cell: (app) => `${app.last_7_days.low_rating_share_pct}%`,
+                },
+                {
+                  header: "Top problem category",
+                  cell: (app) => (
+                    <span className="flex items-center gap-2">
+                      <CategoryChip
+                        category={app.last_7_days.top_problem.category}
+                      />
+                      {app.last_7_days.top_problem.share_pct}%
+                    </span>
+                  ),
+                },
+                {
+                  header: "Open",
+                  headerHidden: true,
+                  tableOnly: true,
+                  className: "w-12",
+                  cell: () => (
+                    <ChevronRight
+                      aria-hidden="true"
+                      className="size-5 text-muted"
+                      strokeWidth={1.8}
+                    />
+                  ),
+                },
+              ]}
+              // Phones: one tappable row per app instead of a wide table.
+              mobileRow={(app) => (
+                <div className="relative flex items-center gap-3">
+                  <AppAvatar initials={appInitials(app.name)} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <Link
+                        href={`/apps/${app.id}`}
+                        className="font-semibold text-text after:absolute after:inset-0"
+                      >
+                        {app.name}
+                      </Link>
+                      <Rating value={app.last_7_days.avg_rating} />
+                    </div>
+                    <p className="text-ui text-muted">
+                      {formatCount(app.last_7_days.reviews)} reviews ·{" "}
+                      {app.last_7_days.low_rating_share_pct}% 1–2 star
+                    </p>
+                    <p className="mt-1.5 flex items-center gap-2 text-ui text-text">
+                      <CategoryChip
+                        category={app.last_7_days.top_problem.category}
+                      />
+                      {app.last_7_days.top_problem.share_pct}%
+                    </p>
+                  </div>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="size-5 shrink-0 text-muted"
+                    strokeWidth={1.8}
+                  />
+                </div>
+              )}
+            />
           </section>
         </div>
 
