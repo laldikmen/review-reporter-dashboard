@@ -38,6 +38,14 @@
   --verified-fg: #86efac;
   --verified-bg: #0f3020;
 
+  /* Sampled from the Figma frames (not in the token table) */
+  --chart-context: #71717f; /* gray bars and lines: categories that aren't problems */
+  --track: #22222b; /* empty part of a bar */
+  --alert-bg: #2d1313; /* release alert banner */
+  --alert-line: #5a2622;
+  --report-from: #28213e; /* latest-report card gradient, top */
+  --report-to: #17151f; /* ... bottom */
+
   /* Radius: round everywhere */
   --r-input: 16px;
   --r-quote: 20px;
@@ -79,6 +87,13 @@
   --color-verified-fg: var(--verified-fg);
   --color-verified-bg: var(--verified-bg);
 
+  --color-chart-context: var(--chart-context);
+  --color-track: var(--track);
+  --color-alert-bg: var(--alert-bg);
+  --color-alert-line: var(--alert-line);
+  --color-report-from: var(--report-from);
+  --color-report-to: var(--report-to);
+
   --radius-input: var(--r-input);
   --radius-quote: var(--r-quote);
   --radius-card: var(--r-card);
@@ -106,6 +121,21 @@
   /* Mobile menu entrance. Used as motion-safe:animate-menu-in, so it is
      skipped for people who ask their system for reduced motion. */
   --animate-menu-in: menu-in 160ms ease-out;
+  /* Loading skeleton shimmer, also only with motion-safe: */
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  @keyframes shimmer {
+    50% {
+      opacity: 0.55;
+    }
+  }
+  /* Mobile filter sheet sliding up */
+  --animate-sheet-in: sheet-in 200ms ease-out;
+  @keyframes sheet-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
   @keyframes menu-in {
     from {
       opacity: 0;
