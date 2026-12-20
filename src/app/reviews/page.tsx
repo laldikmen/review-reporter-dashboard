@@ -2,6 +2,7 @@
 // URL (searchParams), so each request is rendered on the server for that
 // search. Too many filter combinations exist to build them all ahead of time.
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { TopBar } from "@/components/layout/top-bar";
 import { FilterBar, ResultsSort } from "@/components/reviews/filter-bar";
@@ -9,16 +10,22 @@ import { LoadMore } from "@/components/reviews/load-more";
 import { ReviewCard } from "@/components/reviews/review-card";
 import {
   ActiveFilters,
+  type AppInfo,
   filterLabel,
   NoResults,
   Pagination,
+  ResultsSkeleton,
   ReviewTable,
   without,
 } from "@/components/reviews/results";
 import { loadApps, loadReviews } from "@/lib/data";
 import { formatCount, formatWeekRange } from "@/lib/format";
 import { appInitials } from "@/lib/nav";
-import { FILTER_KEYS, toSearchParams } from "@/lib/review-filters";
+import {
+  FILTER_KEYS,
+  toSearchParams,
+  type ReviewFilters,
+} from "@/lib/review-filters";
 import {
   parseReviewQueryLenient,
   reviewWeeks,
@@ -57,26 +64,6 @@ export default async function ReviewsPage({ searchParams }: Props) {
     name: app.name,
     initials: appInitials(app.name),
   }));
-  const result = searchReviews(reviews, filters);
-  // A page past the end (e.g. ?page=99) shows the last page instead.
-  const page =
-    result.items.length === 0 && result.total > 0
-      ? searchReviews(reviews, { ...filters, page: result.pageCount })
-      : result;
-  const shownFilters = { ...filters, page: page.page };
-
-  // With no results, suggest removing the filter that brings back the most.
-  const suggestion =
-    page.total === 0
-      ? FILTER_KEYS.filter((key) => filters[key] !== undefined)
-          .map((key) => ({
-            key,
-            total: searchReviews(reviews, without(filters, key)).total,
-          }))
-          .filter((option) => option.total > 0)
-          .sort((a, b) => b.total - a.total)[0]
-      : undefined;
-
   const options = {
     apps: appList.map(({ id, name }) => ({ id, name })),
     categories: Category.options,
@@ -98,9 +85,51 @@ export default async function ReviewsPage({ searchParams }: Props) {
       </p>
 
       <div className="max-lg:mt-4">
-        <FilterBar filters={shownFilters} options={options} />
+        <FilterBar filters={filters} options={options} />
       </div>
 
+      {/* The filter bar stays put while a new search runs; only the results
+          show a skeleton. The key makes every search a new boundary. */}
+      <Suspense
+        key={toSearchParams(filters).toString()}
+        fallback={<ResultsSkeleton />}
+      >
+        <Results filters={filters} apps={appList} />
+      </Suspense>
+    </>
+  );
+}
+
+async function Results({
+  filters,
+  apps: appList,
+}: {
+  filters: ReviewFilters;
+  apps: AppInfo[];
+}) {
+  const reviews = await loadReviews();
+  const result = searchReviews(reviews, filters);
+  // A page past the end (e.g. ?page=99) shows the last page instead.
+  const page =
+    result.items.length === 0 && result.total > 0
+      ? searchReviews(reviews, { ...filters, page: result.pageCount })
+      : result;
+  const shownFilters = { ...filters, page: page.page };
+
+  // With no results, suggest removing the filter that brings back the most.
+  const suggestion =
+    page.total === 0
+      ? FILTER_KEYS.filter((key) => filters[key] !== undefined)
+          .map((key) => ({
+            key,
+            total: searchReviews(reviews, without(filters, key)).total,
+          }))
+          .filter((option) => option.total > 0)
+          .sort((a, b) => b.total - a.total)[0]
+      : undefined;
+
+  return (
+    <>
       <div className="mt-5 flex items-center justify-between gap-4">
         <ActiveFilters
           filters={shownFilters}

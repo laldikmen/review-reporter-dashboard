@@ -9,6 +9,7 @@ import { AppAvatar } from "@/components/layout/logo";
 import { Rating, SeverityBadge } from "@/components/ui/badges";
 import { ButtonLink } from "@/components/ui/button-link";
 import { StateCard } from "@/components/ui/empty-state";
+import { LoadingRegion, Skeleton } from "@/components/ui/skeleton";
 import { formatShortDate, formatWeekRange, storeLabel } from "@/lib/format";
 import {
   FILTER_KEYS,
@@ -357,5 +358,26 @@ export function NoResults({
       {emptySentence(filters, apps)} Try removing a filter or searching another
       week.
     </StateCard>
+  );
+}
+
+/** Placeholder for the count, chips and results while a search runs. */
+export function ResultsSkeleton() {
+  return (
+    <LoadingRegion label="Loading reviews…" className="mt-5">
+      <div className="flex items-center gap-3">
+        <Skeleton className="h-6 w-24 rounded-pill" />
+        <Skeleton className="h-9 w-28 rounded-pill" />
+        <Skeleton className="ml-auto h-11 w-44 rounded-pill max-lg:hidden" />
+      </div>
+      <div className="mt-4 flex flex-col gap-3 lg:gap-0 lg:overflow-hidden lg:rounded-card lg:border lg:border-line">
+        {Array.from({ length: 6 }, (_, index) => (
+          <Skeleton
+            key={index}
+            className="h-32 rounded-card lg:h-16 lg:rounded-none lg:border-t lg:border-line lg:bg-card"
+          />
+        ))}
+      </div>
+    </LoadingRegion>
   );
 }
