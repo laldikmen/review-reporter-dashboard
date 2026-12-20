@@ -7,10 +7,12 @@ import { useState } from "react";
 
 import { Pill, VerifiedBadge } from "@/components/ui/badges";
 import { Change } from "@/components/ui/change";
+import { DataTable } from "@/components/ui/data-table";
 import { formatCount, storeLabel } from "@/lib/format";
 import type { Releases } from "@/lib/schemas";
 
 type StoreRelease = Releases["stores"][number];
+type Row = StoreRelease["categories"][number];
 
 /** Opens on the store with an alert, else one that has two versions to compare. */
 function defaultStore(
@@ -43,6 +45,25 @@ export function VersionCompare({
     );
   }
   const alerts = current.categories.filter((c) => c.is_alert);
+  const categoryCell = (row: Row) => (
+    <>
+      {row.category}
+      {row.is_alert && (
+        <Pill tone="high" className="ml-2 font-sans">
+          Alert
+        </Pill>
+      )}
+    </>
+  );
+  const changeCell = (row: Row) =>
+    row.previous_pct === undefined ? (
+      <span className="text-muted">–</span>
+    ) : (
+      <Change
+        pts={row.newest_pct - row.previous_pct}
+        problem={problems.has(row.category)}
+      />
+    );
   const rows = [...current.categories].sort(
     (a, b) => b.newest_pct - a.newest_pct,
   );
@@ -82,60 +103,54 @@ export function VersionCompare({
         )}
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-quote border border-line">
-        <table className="w-full min-w-[21rem] text-left text-body">
-          <thead className="bg-panel text-ui text-muted">
-            <tr>
-              <th scope="col" className="px-3 py-3 font-medium">
-                Category
-              </th>
-              <th scope="col" className="px-3 py-3 text-right font-medium">
-                Newest
-              </th>
-              <th scope="col" className="px-3 py-3 text-right font-medium">
-                Previous
-              </th>
-              <th scope="col" className="px-3 py-3 text-right font-medium">
-                Change
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.category} className="border-t border-line">
-                <th
-                  scope="row"
-                  className="px-3 py-2.5 font-mono text-ui font-normal text-text"
-                >
-                  {row.category}
-                  {row.is_alert && (
-                    <Pill tone="high" className="ml-2 font-sans">
-                      Alert
-                    </Pill>
-                  )}
-                </th>
-                <td className="px-3 py-2.5 text-right text-text tabular-nums">
+      <div className="mt-4 overflow-hidden rounded-quote border border-line">
+        <DataTable
+          dense
+          caption={`Share of reviews per category on ${current.newest.version}${
+            current.previous ? ` and ${current.previous.version}` : ""
+          }`}
+          rows={rows}
+          rowKey={(row) => row.category}
+          columns={[
+            {
+              header: "Category",
+              rowHeader: true,
+              className: "font-mono text-ui text-text",
+              cell: categoryCell,
+            },
+            {
+              header: "Newest",
+              align: "right",
+              className: "text-text",
+              cell: (row) => `${row.newest_pct}%`,
+            },
+            {
+              header: "Previous",
+              align: "right",
+              className: "text-muted",
+              cell: (row) =>
+                row.previous_pct === undefined ? "–" : `${row.previous_pct}%`,
+            },
+            { header: "Change", align: "right", cell: changeCell },
+          ]}
+          // Phones: one small card per category, as in the mobile design.
+          mobileRow={(row) => (
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="font-mono text-ui text-text">
+                  {categoryCell(row)}
+                </p>
+                <p className="mt-1 text-ui text-muted tabular-nums">
                   {row.newest_pct}%
-                </td>
-                <td className="px-3 py-2.5 text-right text-muted tabular-nums">
-                  {row.previous_pct === undefined
-                    ? "–"
-                    : `${row.previous_pct}%`}
-                </td>
-                <td className="px-3 py-2.5 text-right tabular-nums">
-                  {row.previous_pct === undefined ? (
-                    <span className="text-muted">–</span>
-                  ) : (
-                    <Change
-                      pts={row.newest_pct - row.previous_pct}
-                      problem={problems.has(row.category)}
-                    />
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  {row.previous_pct !== undefined && ` vs ${row.previous_pct}%`}
+                </p>
+              </div>
+              <span className="shrink-0 text-body tabular-nums">
+                {changeCell(row)}
+              </span>
+            </div>
+          )}
+        />
       </div>
 
       <div className="mt-4 flex items-start gap-3 text-ui text-muted">

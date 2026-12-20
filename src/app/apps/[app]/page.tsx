@@ -9,8 +9,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { VersionCompare } from "@/components/apps/version-compare";
+import { ChartPanel, Legend } from "@/components/charts/chart-panel";
+import { CHART } from "@/components/charts/chart-theme";
+import { TrendLineChart } from "@/components/charts/trend-line-chart";
 import { TopBar } from "@/components/layout/top-bar";
 import { ButtonLink } from "@/components/ui/button-link";
+import { DataTable } from "@/components/ui/data-table";
 import { Change } from "@/components/ui/change";
 import { KpiCard } from "@/components/ui/kpi";
 import { QuoteCard } from "@/components/ui/quote-card";
@@ -29,7 +33,9 @@ import {
   formatWeekRange,
   storeLabel,
 } from "@/lib/format";
+import { pickTrendSeries, trendRows } from "@/lib/chart-data";
 import { focusCategory, problemCategories } from "@/lib/insights";
+import type { Category } from "@/lib/schemas";
 import { appInitials } from "@/lib/nav";
 import { reviewsHref } from "@/lib/review-filters";
 import { reviewWeeks, searchReviews } from "@/lib/reviews-query";
@@ -98,6 +104,10 @@ export default async function AppPage({ params }: Props) {
     .slice(0, WEEKLY_ROWS)
     .map((c) => c.category);
   const smallWeeks = trendWeeks.filter((w) => w.reviews < SMALL_WEEK);
+  const series = pickTrendSeries(trendWeeks, problems, focus?.category);
+  const trendData = trendRows(trendWeeks, [
+    ...new Set([...weeklyRows, ...series.map((s) => s.category)]),
+  ]);
 
   // High-severity reviews from the latest review week: the focus category
   // if it has any, otherwise every category.
@@ -195,88 +205,92 @@ export default async function AppPage({ params }: Props) {
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,4fr)_minmax(0,3fr)]">
-        {/* Problem categories by week (Phase 5 adds the line chart) */}
-        <section
-          aria-labelledby="by-week"
-          className="min-w-0 rounded-card border border-line bg-card p-5 lg:p-7"
-        >
-          <h2
-            id="by-week"
-            className="text-card-title font-semibold text-text lg:text-section"
-          >
-            Problem categories by week
-          </h2>
-          <p className="text-ui text-muted">Share of the week&apos;s reviews</p>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[30rem] text-left text-body">
-              <thead className="text-ui text-muted">
-                <tr className="border-b border-line">
-                  <th scope="col" className="py-3 pr-4 font-medium">
-                    Category
-                  </th>
-                  {trendWeeks.map((w) => (
-                    <th
-                      key={w.week_start}
-                      scope="col"
-                      className="px-2 py-3 text-right font-medium whitespace-nowrap"
-                    >
-                      {formatShortDate(w.week_start)}
-                      <span className="block text-caption font-normal">
-                        {formatCount(w.reviews)} reviews
-                      </span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {weeklyRows.map((category) => (
-                  <tr
-                    key={category}
-                    className="border-b border-line last:border-0"
-                  >
-                    <th
-                      scope="row"
-                      className={`py-3 pr-4 font-mono text-ui ${
-                        category === focus?.category
-                          ? "font-semibold text-accent"
-                          : "font-normal text-text"
-                      }`}
-                    >
-                      {category}
-                    </th>
-                    {trendWeeks.map((w) => {
-                      const cell = w.categories.find(
-                        (c) => c.category === category,
-                      );
-                      return (
-                        <td
-                          key={w.week_start}
-                          className="px-2 py-3 text-right tabular-nums"
-                        >
-                          {cell ? (
-                            `${cell.share_pct}%`
-                          ) : (
-                            <span className="text-muted">0%</span>
-                          )}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4 text-ui text-muted">
-            Weeks start on Monday.
-            {smallWeeks.map((w) => (
-              <span key={w.week_start}>
-                {" "}
-                The week of {formatShortDate(w.week_start)} has only {w.reviews}{" "}
-                reviews.
+        {/* Problem categories by week */}
+        <ChartPanel
+          headingId="by-week"
+          heading={
+            <>
+              <span className="lg:hidden">
+                {series[0]
+                  ? `${series[0].category} by week`
+                  : "Categories by week"}
               </span>
-            ))}
-          </p>
-        </section>
+              <span className="max-lg:hidden">Problem categories by week</span>
+            </>
+          }
+          subtitle="Share of the week's reviews"
+          legend={
+            // Phones draw only the focus line, so no legend is needed there.
+            <div className="max-lg:hidden">
+              <Legend
+                items={[
+                  ...(focus
+                    ? [
+                        {
+                          label: focus.category,
+                          color: CHART.accent,
+                          shape: "line" as const,
+                        },
+                      ]
+                    : []),
+                  { label: "others", color: CHART.context, shape: "line" },
+                ]}
+              />
+            </div>
+          }
+          chart={<TrendLineChart rows={trendData} series={series} />}
+          table={
+            <DataTable
+              caption="Share of each week's reviews, and how many reviews, for the biggest problem categories"
+              rows={weeklyRows}
+              rowKey={(category) => category}
+              columns={[
+                {
+                  header: "Category",
+                  rowHeader: true,
+                  className: "font-mono text-ui",
+                  cell: (category) =>
+                    category === focus?.category ? (
+                      <span className="font-semibold text-accent">
+                        {category}
+                      </span>
+                    ) : (
+                      category
+                    ),
+                },
+                ...trendData.map((row) => ({
+                  header: formatShortDate(row.week),
+                  headerNote: `${formatCount(row.reviews)} reviews`,
+                  align: "right" as const,
+                  cell: (category: Category) => {
+                    const value = row.values[category];
+                    return value && value.n > 0 ? (
+                      <>
+                        {value.share}%
+                        <span className="text-muted"> · {value.n}</span>
+                      </>
+                    ) : (
+                      <span className="text-muted">0%</span>
+                    );
+                  },
+                })),
+              ]}
+            />
+          }
+          note={
+            <p>
+              Weeks start on Monday.
+              {smallWeeks.map((w) => (
+                <span key={w.week_start}>
+                  {" "}
+                  The week of {formatShortDate(w.week_start)} has only{" "}
+                  {w.reviews} reviews.
+                </span>
+              ))}{" "}
+              Hover, tap or focus the chart for counts.
+            </p>
+          }
+        />
 
         {/* Newest vs previous version */}
         <section
