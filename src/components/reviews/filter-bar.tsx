@@ -40,7 +40,7 @@ function withChange(
 
 const fieldLabel = "mb-1.5 block text-ui font-semibold text-text";
 const control =
-  "h-12 w-full rounded-input border border-line2 bg-card2 text-body text-text focus-within:border-accent";
+  "h-12 w-full rounded-input border border-line2 bg-card2 text-body text-text focus-within:border-accent focus-within:outline-1 focus-within:outline-accent";
 const selectClass = `${control} appearance-none pr-10 pl-4`;
 
 export function FilterBar({
@@ -133,8 +133,11 @@ export function FilterBar({
           }
           options={[{ value: "", label: "All weeks" }, ...options.weeks]}
         />
-        {/* Lets the form work without JavaScript (Enter submits it). */}
-        <button type="submit" className="sr-only">
+        {/* Lets the form work without JavaScript. Hidden until it gets focus. */}
+        <button
+          type="submit"
+          className="sr-only focus:not-sr-only focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:text-ui focus:font-semibold focus:text-accent-ink"
+        >
           Apply filters
         </button>
       </form>

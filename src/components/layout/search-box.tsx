@@ -25,7 +25,7 @@ export function SearchBox() {
     <Form
       action="/reviews"
       role="search"
-      className="flex h-12 w-80 items-center gap-3 rounded-pill border border-line bg-panel pr-2 pl-4 focus-within:border-accent xl:w-88"
+      className="flex h-12 w-80 items-center gap-3 rounded-pill border border-line bg-panel pr-2 pl-4 focus-within:border-accent focus-within:outline-1 focus-within:outline-accent xl:w-88"
     >
       <Search
         aria-hidden="true"
