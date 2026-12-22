@@ -66,7 +66,7 @@ export function ReportList({
         {shown.length} of {reports.length} reports shown
       </p>
 
-      <ul className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+      <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
         {shown.map((report) => {
           const isLatest = report.week === latest;
           return (
@@ -79,7 +79,8 @@ export function ReportList({
               }`}
             >
               <div className="flex items-start gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-input border border-line2 bg-card2 text-text">
+                {/* Decorative: hidden on very narrow phones to fit the date and pill. */}
+                <span className="grid size-11 shrink-0 place-items-center rounded-input border border-line2 bg-card2 text-text max-[359px]:hidden">
                   <FileText
                     aria-hidden="true"
                     className="size-5"

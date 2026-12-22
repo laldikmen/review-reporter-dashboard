@@ -14,6 +14,7 @@ import { AlertBanner } from "@/components/ui/alert-banner";
 import { Pill } from "@/components/ui/badges";
 import { ButtonLink, buttonClass } from "@/components/ui/button-link";
 import { Change } from "@/components/ui/change";
+import { DataTable } from "@/components/ui/data-table";
 import { QuoteCard } from "@/components/ui/quote-card";
 import {
   loadApps,
@@ -32,7 +33,7 @@ import {
   weekTotals,
 } from "@/lib/insights";
 import { appInitials, modelLabel } from "@/lib/nav";
-import { IsoDate } from "@/lib/schemas";
+import { IsoDate, type Category } from "@/lib/schemas";
 
 type Props = { params: Promise<{ week: string }> };
 
@@ -223,7 +224,7 @@ export default async function ReportPage({ params }: Props) {
                   {group.findings.map(({ finding, evidence }, index) => (
                     <li key={index} className="py-4 last:pb-0 lg:py-5">
                       <p className="text-body text-text">{finding.statement}</p>
-                      <ul className="mt-3 grid gap-3 md:grid-cols-2">
+                      <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
                         {evidence.map((item) => (
                           <li key={item.quote}>
                             <QuoteCard evidence={item} />
@@ -253,70 +254,48 @@ export default async function ReportPage({ params }: Props) {
               Share of each app&apos;s reviews this week, and the change from
               last week
             </p>
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[32rem] text-left text-body">
-                <thead className="text-ui text-muted">
-                  <tr className="border-b border-line">
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Category
-                    </th>
-                    {reportApps.map((app) => (
-                      <th
-                        key={app.id}
-                        scope="col"
-                        className="px-4 py-3 text-right font-medium"
-                      >
-                        {app.name}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {categories.map((category) => (
-                    <tr
-                      key={category}
-                      className="border-b border-line last:border-0"
-                    >
-                      <th
-                        scope="row"
-                        className="py-3 pr-4 font-mono text-ui font-normal text-text"
-                      >
-                        {category}
-                      </th>
-                      {reportApps.map((app) => {
-                        const row = report.categories.find(
-                          (r) => r.app === app.id && r.category === category,
-                        );
-                        return (
-                          <td
-                            key={app.id}
-                            className="px-4 py-3 text-right tabular-nums"
-                          >
-                            {row ? (
-                              <>
-                                <span className="text-text">
-                                  {row.this_share_pct}%
-                                </span>{" "}
-                                <span className="text-ui">
-                                  <Change
-                                    pts={row.change_pts}
-                                    problem={problems.has(category)}
-                                  />
-                                </span>
-                              </>
-                            ) : (
-                              <span className="text-muted">
-                                <span aria-hidden="true">–</span>
-                                <span className="sr-only">none</span>
-                              </span>
-                            )}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="mt-4 overflow-hidden rounded-quote border border-line">
+              <DataTable
+                dense
+                caption="Share of each app's reviews by category, and the change from last week"
+                rows={categories}
+                rowKey={(category) => category}
+                columns={[
+                  {
+                    header: "Category",
+                    rowHeader: true,
+                    className: "font-mono text-ui text-text",
+                    cell: (category) => category,
+                  },
+                  ...reportApps.map((app) => ({
+                    header: app.name,
+                    align: "right" as const,
+                    cell: (category: Category) => {
+                      const row = report.categories.find(
+                        (r) => r.app === app.id && r.category === category,
+                      );
+                      return row ? (
+                        <>
+                          <span className="text-text">
+                            {row.this_share_pct}%
+                          </span>{" "}
+                          <span className="text-ui">
+                            <Change
+                              pts={row.change_pts}
+                              problem={problems.has(category)}
+                            />
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-muted">
+                          <span aria-hidden="true">–</span>
+                          <span className="sr-only">none</span>
+                        </span>
+                      );
+                    },
+                  })),
+                ]}
+              />
             </div>
           </section>
         </div>

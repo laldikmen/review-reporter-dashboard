@@ -348,7 +348,7 @@ export default async function AppPage({ params }: Props) {
           )}
         </div>
         {high.items.length > 0 ? (
-          <ul className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {high.items.map((review) => (
               <li key={review.review_id}>
                 <QuoteCard

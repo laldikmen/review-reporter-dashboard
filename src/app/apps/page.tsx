@@ -26,7 +26,7 @@ export default async function AppsPage() {
       <p className="mt-1 mb-6 text-body text-muted lg:text-card-title">
         {apps.length} apps · numbers from the last 7 days of reviews
       </p>
-      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {apps.map((app) => {
           const week = app.last_7_days;
           return (
