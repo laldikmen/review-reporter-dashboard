@@ -29,7 +29,7 @@ beforeEach(() => {
   router.replace.mockClear();
   vi.stubGlobal(
     "fetch",
-    vi.fn(async () => Response.json({ total: 9 })),
+    vi.fn(async () => Response.json({ total: 1234 })),
   );
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -88,7 +88,7 @@ describe("FilterSheet (phones)", () => {
     );
 
     await user.click(
-      await within(sheet).findByRole("button", { name: "Show 9 reviews" }),
+      await within(sheet).findByRole("button", { name: "Show 1,234 reviews" }),
     );
     expect(router.push).toHaveBeenCalledWith(
       "/reviews?app=duolingo&category=bug_crash",

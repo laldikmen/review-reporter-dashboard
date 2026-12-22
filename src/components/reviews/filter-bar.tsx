@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { buttonClass } from "@/components/ui/button-link";
 import { useModalDialog } from "@/components/ui/use-modal-dialog";
+import { formatCount } from "@/lib/format";
 import {
   countFilters,
   reviewsHref,
@@ -606,7 +607,7 @@ function FilterSheet({
             >
               {count === undefined
                 ? "Show reviews"
-                : `Show ${count} review${count === 1 ? "" : "s"}`}
+                : `Show ${formatCount(count)} review${count === 1 ? "" : "s"}`}
             </button>
           </div>
         </div>
