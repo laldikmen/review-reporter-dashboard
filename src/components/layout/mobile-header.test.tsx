@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -70,6 +70,22 @@ describe("mobile menu", () => {
       await user.tab();
       expect(menu()).toContainElement(document.activeElement as HTMLElement);
     }
+  });
+
+  it("moves Tab focus itself, for browsers that skip links (Safari)", async () => {
+    const { user, menuButton, menu } = setup();
+    await user.click(menuButton);
+    const links = within(menu()).getAllByRole("link");
+    const pressTab = () => {
+      // fireEvent sends only the key press: nothing moves focus by default.
+      const focused = document.activeElement!;
+      return fireEvent.keyDown(focused, { key: "Tab" });
+    };
+    // false: the browser's own Tab behaviour was cancelled.
+    expect(pressTab()).toBe(false);
+    expect(links[0]).toHaveFocus();
+    pressTab();
+    expect(links[1]).toHaveFocus();
   });
 
   it("closes with Escape and puts focus back on the menu button", async () => {

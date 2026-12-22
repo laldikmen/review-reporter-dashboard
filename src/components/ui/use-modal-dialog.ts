@@ -62,23 +62,21 @@ export function useModalDialog({
       }
       if (event.key !== "Tab" || !dialog) return;
 
-      // Keep Tab inside: from the last item go to the first, and Shift+Tab
-      // from the first goes to the last.
-      const items = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE));
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (!first || !last) return;
-      const active = document.activeElement;
-      if (event.shiftKey && (active === first || !dialog.contains(active))) {
-        event.preventDefault();
-        last.focus();
-      } else if (
-        !event.shiftKey &&
-        (active === last || !dialog.contains(active))
-      ) {
-        event.preventDefault();
-        first.focus();
-      }
+      // Move focus ourselves on every Tab, wrapping at both ends. Leaving it
+      // to the browser isn't enough: Safari skips links by default, so focus
+      // would leave the dialog before it ever reached the last link.
+      event.preventDefault();
+      const items = Array.from(
+        dialog.querySelectorAll<HTMLElement>(FOCUSABLE),
+      ).filter((item) => item.checkVisibility?.() ?? true);
+      if (items.length === 0) return;
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      const next = event.shiftKey
+        ? index <= 0
+          ? items.length - 1
+          : index - 1
+        : (index + 1) % items.length;
+      items[next]?.focus();
     }
 
     // At desktop width the dialog is hidden by CSS, so close it too
