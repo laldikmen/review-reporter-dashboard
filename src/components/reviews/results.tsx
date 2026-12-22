@@ -9,6 +9,7 @@ import { AppAvatar } from "@/components/layout/logo";
 import { Rating, SeverityBadge } from "@/components/ui/badges";
 import { ButtonLink } from "@/components/ui/button-link";
 import { StateCard } from "@/components/ui/empty-state";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { LoadingRegion, Skeleton } from "@/components/ui/skeleton";
 import { formatShortDate, formatWeekRange, storeLabel } from "@/lib/format";
 import {
@@ -111,7 +112,10 @@ export function ReviewTable({
 }) {
   const appInfo = (id: string) => apps.find((app) => app.id === id);
   return (
-    <div className="overflow-x-auto rounded-card border border-line bg-card">
+    <ScrollArea
+      label="Reviews table"
+      className="rounded-card border border-line bg-card"
+    >
       <table className="w-full min-w-[56rem] text-left text-body">
         <caption className="sr-only">Reviews matching the filters</caption>
         <thead className="bg-panel text-ui text-muted">
@@ -180,7 +184,7 @@ export function ReviewTable({
           })}
         </tbody>
       </table>
-    </div>
+    </ScrollArea>
   );
 }
 
@@ -216,8 +220,9 @@ export function Pagination({
   const start = (filters.page - 1) * filters.pageSize + 1;
   const end = start + shown - 1;
   const href = (page: number) => reviewsHref({ ...filters, page });
-  const round =
-    "grid size-11 place-items-center rounded-pill border border-line2 text-body text-text hover:bg-card2";
+  const round = "grid size-11 place-items-center rounded-pill border text-body";
+  // One set of colors each: two text colors on one element would conflict.
+  const idle = `${round} border-line2 text-text hover:bg-card2`;
   return (
     <div className="mt-4 flex items-center justify-between gap-4">
       <p className="text-ui text-muted">
@@ -231,7 +236,7 @@ export function Pagination({
                 <Link
                   href={href(filters.page - 1)}
                   aria-label="Previous page"
-                  className={round}
+                  className={idle}
                 >
                   <ArrowLeft
                     aria-hidden="true"
@@ -240,7 +245,7 @@ export function Pagination({
                   />
                 </Link>
               ) : (
-                <span aria-hidden="true" className={`${round} opacity-40`}>
+                <span aria-hidden="true" className={`${idle} opacity-40`}>
                   <ArrowLeft className="size-4" strokeWidth={2} />
                 </span>
               )}
@@ -262,8 +267,8 @@ export function Pagination({
                     aria-current={page === filters.page ? "page" : undefined}
                     className={
                       page === filters.page
-                        ? `${round} border-accent bg-accent font-semibold text-accent-ink hover:bg-accent`
-                        : round
+                        ? `${round} border-accent bg-accent font-semibold text-accent-ink`
+                        : idle
                     }
                   >
                     {page}
@@ -276,7 +281,7 @@ export function Pagination({
                 <Link
                   href={href(filters.page + 1)}
                   aria-label="Next page"
-                  className={round}
+                  className={idle}
                 >
                   <ArrowRight
                     aria-hidden="true"
@@ -285,7 +290,7 @@ export function Pagination({
                   />
                 </Link>
               ) : (
-                <span aria-hidden="true" className={`${round} opacity-40`}>
+                <span aria-hidden="true" className={`${idle} opacity-40`}>
                   <ArrowRight className="size-4" strokeWidth={2} />
                 </span>
               )}

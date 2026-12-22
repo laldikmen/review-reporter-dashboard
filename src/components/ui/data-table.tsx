@@ -3,6 +3,8 @@
 
 import type { ReactNode } from "react";
 
+import { ScrollArea } from "./scroll-area";
+
 export type Column<T> = {
   header: string;
   /** A second, smaller line under the header, e.g. "61 reviews". */
@@ -53,7 +55,7 @@ export function DataTable<T>({
 
   return (
     <>
-      <div className="overflow-x-auto max-md:hidden">
+      <ScrollArea label={caption} className="max-md:hidden">
         <table className="w-full text-left text-body">
           <caption
             className={
@@ -110,7 +112,7 @@ export function DataTable<T>({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollArea>
 
       <div className="md:hidden">
         <p

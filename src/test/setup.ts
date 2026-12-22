@@ -7,3 +7,11 @@ import { afterEach } from "vitest";
 afterEach(() => {
   cleanup();
 });
+
+// jsdom has no layout engine and so no ResizeObserver. Components only use it
+// to re-measure themselves, which can't happen in jsdom anyway.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
