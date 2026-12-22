@@ -38,6 +38,7 @@ axe-core finds no WCAG 2.2 AA problems on any page at 320, 390, 768, 1024 and 14
 
 Checked in Chrome, Firefox and WebKit (Safari's engine, through macOS's own web view): layout and
 axe-core at 320, 390, 1024 and 1440 px, plus the menu, filters, search and charts.
+Also tried by hand in Safari on a simulated iPhone 17 Pro (iOS 26.3).
 
 ## Learn More
 
