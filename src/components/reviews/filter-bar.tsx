@@ -314,7 +314,8 @@ export function SortSelect({
     "h-11 rounded-pill border border-line2 bg-card2 pr-10 pl-4 text-body font-semibold text-text";
   return (
     // The select is invisible on phones, so the wrapper shows its focus ring.
-    <div className="relative rounded-pill has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-accent">
+    // overflow-hidden: in Safari the long option text would widen the page.
+    <div className="relative overflow-hidden rounded-pill has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-accent">
       <label htmlFor={id} className="sr-only">
         Sort
       </label>
