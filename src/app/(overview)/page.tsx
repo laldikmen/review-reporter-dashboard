@@ -217,7 +217,7 @@ export default async function OverviewPage() {
                   color="purple"
                   label="Top problem"
                   value={topProblem.category}
-                  valueClassName="text-[1.25rem] leading-[2.75rem] lg:text-[1.75rem]"
+                  valueClassName="[--max:1.25rem] leading-[2.75rem] lg:[--max:1.75rem]"
                   icon={Tag}
                   href={reviewsHref({ category: topProblem.category })}
                   linkLabel={`See ${topProblem.category} reviews`}
