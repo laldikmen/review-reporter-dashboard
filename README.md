@@ -20,6 +20,22 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Quality checks
+
+Lighthouse 13.9.1 mobile audit (simulated slow phone, 4x CPU slowdown) of the production build,
+run locally on 22 Dec 2026. To be measured again on the live site after deploying.
+
+| Page                             | Performance | Accessibility | Best practices | SEO |
+| -------------------------------- | ----------- | ------------- | -------------- | --- |
+| Overview `/`                     | 100         | 100           | 100            | 100 |
+| Reports `/reports`               | 100         | 100           | 100            | 100 |
+| One report `/reports/2026-12-14` | 100         | 100           | 100            | 100 |
+| Apps `/apps`                     | 100         | 100           | 100            | 100 |
+| One app `/apps/clash-royale`     | 100         | 100           | 100            | 100 |
+| Reviews, filtered `/reviews?...` | 97          | 100           | 100            | 100 |
+
+axe-core finds no WCAG 2.2 AA problems on any page at 320, 390, 768, 1024 and 1440 px.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
