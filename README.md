@@ -36,6 +36,9 @@ run locally on 22 Dec 2026. To be measured again on the live site after deployin
 
 axe-core finds no WCAG 2.2 AA problems on any page at 320, 390, 768, 1024 and 1440 px.
 
+Checked in Chrome, Firefox and WebKit (Safari's engine, through macOS's own web view): layout and
+axe-core at 320, 390, 1024 and 1440 px, plus the menu, filters, search and charts.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
