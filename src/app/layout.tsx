@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Fragment } from "react";
 
 import { MobileHeader } from "@/components/layout/mobile-header";
 import { Sidebar } from "@/components/layout/sidebar";
@@ -43,7 +44,13 @@ export default async function RootLayout({
               tabIndex={-1}
               className="px-4 pt-4 pb-12 outline-none lg:px-6 lg:pt-8"
             >
-              {children}
+              {/* The Fragment works around a React bug. If the script for
+                  error.tsx arrives while React is taking over the page, React
+                  repeats the step for the element that holds the page. For an
+                  HTML element like <main> that fails with error #418, and the
+                  whole page is built again. The key keeps React from
+                  skipping the Fragment. */}
+              <Fragment key="page">{children}</Fragment>
             </main>
           </div>
         </div>

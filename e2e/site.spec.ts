@@ -170,3 +170,32 @@ test("unknown addresses answer 404 with a helpful page", async ({ page }) => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
 });
+
+test("a script that arrives late causes no React error", async ({
+  context,
+}) => {
+  test.skip(isPhone(), "the same on every size");
+  test.slow();
+  // The error only happens in a window of a few milliseconds (see
+  // src/app/layout.tsx), so try many delays.
+  const delays = Array.from({ length: 32 }, (_, i) => i * 2);
+  const errors: string[] = [];
+  const tryDelays = async () => {
+    for (let late = delays.shift(); late !== undefined; late = delays.shift()) {
+      const page = await context.newPage();
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.route(/\/static\/chunks\//, async (route) => {
+        const isLate = route.request().url().includes("/app/error-");
+        await new Promise((resolve) =>
+          setTimeout(resolve, 150 + (isLate ? late! : 0)),
+        );
+        await route.continue();
+      });
+      await page.goto("/apps");
+      await page.waitForTimeout(300);
+      await page.close();
+    }
+  };
+  await Promise.all([tryDelays(), tryDelays(), tryDelays()]);
+  expect(errors).toEqual([]);
+});
