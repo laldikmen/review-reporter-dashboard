@@ -1,6 +1,6 @@
 {
  "app": "duolingo",
- "comparisons_tested": 32,
+ "comparisons_tested": 31,
  "stores": [
   {
    "store": "apple",
@@ -29,7 +29,7 @@
      "newest_pct": 14,
      "previous_n": 12,
      "previous_pct": 4,
-     "p_adjusted": 0.0002214897720512945,
+     "p_adjusted": 0.00021456821667469156,
      "p_text": "p < 0.001",
      "is_alert": true
     },
@@ -108,60 +108,60 @@
   {
    "store": "play",
    "newest": {
-    "version": "6.108.3",
-    "reviews": 243
+    "version": "6.109.5",
+    "reviews": 225
    },
    "previous": {
-    "version": "6.107.4",
-    "reviews": 650
+    "version": "6.108.3",
+    "reviews": 261
    },
    "categories": [
     {
      "category": "praise",
-     "newest_n": 200,
+     "newest_n": 185,
      "newest_pct": 82,
-     "previous_n": 521,
-     "previous_pct": 80,
+     "previous_n": 217,
+     "previous_pct": 83,
      "p_adjusted": null,
      "p_text": null,
      "is_alert": false
     },
     {
      "category": "feature_request",
-     "newest_n": 14,
-     "newest_pct": 6,
-     "previous_n": 30,
+     "newest_n": 12,
+     "newest_pct": 5,
+     "previous_n": 14,
      "previous_pct": 5,
      "p_adjusted": null,
      "p_text": null,
      "is_alert": false
     },
     {
-     "category": "bug_crash",
-     "newest_n": 8,
-     "newest_pct": 3,
-     "previous_n": 25,
-     "previous_pct": 4,
+     "category": "monetization",
+     "newest_n": 11,
+     "newest_pct": 5,
+     "previous_n": 6,
+     "previous_pct": 2,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
      "category": "core_experience",
-     "newest_n": 8,
-     "newest_pct": 3,
-     "previous_n": 17,
+     "newest_n": 5,
+     "newest_pct": 2,
+     "previous_n": 9,
      "previous_pct": 3,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
-     "category": "monetization",
-     "newest_n": 6,
+     "category": "ads",
+     "newest_n": 4,
      "newest_pct": 2,
-     "previous_n": 18,
-     "previous_pct": 3,
+     "previous_n": 2,
+     "previous_pct": 1,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
@@ -170,36 +170,36 @@
      "category": "other",
      "newest_n": 4,
      "newest_pct": 2,
-     "previous_n": 19,
-     "previous_pct": 3,
+     "previous_n": 4,
+     "previous_pct": 2,
      "p_adjusted": null,
      "p_text": null,
      "is_alert": false
     },
     {
-     "category": "ads",
-     "newest_n": 2,
+     "category": "bug_crash",
+     "newest_n": 3,
      "newest_pct": 1,
      "previous_n": 8,
-     "previous_pct": 1,
-     "p_adjusted": 1.0,
-     "p_text": "p = 1.000",
-     "is_alert": false
-    },
-    {
-     "category": "performance",
-     "newest_n": 1,
-     "newest_pct": 0,
-     "previous_n": 4,
-     "previous_pct": 1,
+     "previous_pct": 3,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
      "category": "ux_design",
-     "previous_n": 8,
-     "previous_pct": 1,
+     "newest_n": 1,
+     "newest_pct": 0,
+     "previous_n": 0,
+     "previous_pct": 0,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "performance",
+     "previous_n": 1,
+     "previous_pct": 0,
      "newest_n": 0,
      "newest_pct": 0,
      "p_adjusted": 1.0,

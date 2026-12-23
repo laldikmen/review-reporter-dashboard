@@ -49,10 +49,10 @@ describe("GET /api/reports/[week]", () => {
   });
 
   it("answers 404 for a week without a report", async () => {
-    const response = await reportRequest("2026-12-21");
+    const response = await reportRequest("2025-01-06");
     expect(response.status).toBe(404);
     expect(await response.json()).toEqual({
-      error: "No report for the week of 2026-12-21",
+      error: "No report for the week of 2025-01-06",
     });
   });
 

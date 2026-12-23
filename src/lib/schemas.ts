@@ -309,4 +309,23 @@ export const ReviewSchema = z.object({
 });
 export type Review = z.infer<typeof ReviewSchema>;
 
-export const ReviewsSchema = z.array(ReviewSchema);
+/**
+ * A review the agent hasn't labeled yet: when the model skips one, the agent
+ * tries again on its next run. All label fields are empty together; a review
+ * with only some of them is an error.
+ */
+const UnlabeledReviewSchema = ReviewSchema.extend({
+  category: z.null(),
+  severity: z.null(),
+  sentiment: z.null(),
+  feature: z.null(),
+});
+
+/** The classified reviews. Ones without labels are checked, then left out. */
+export const ReviewsSchema = z
+  .array(
+    z.discriminatedUnion("category", [ReviewSchema, UnlabeledReviewSchema]),
+  )
+  .transform((reviews) =>
+    reviews.filter((review): review is Review => review.category !== null),
+  );

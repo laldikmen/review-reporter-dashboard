@@ -393,43 +393,43 @@
   },
   {
    "week_start": "2026-12-07",
-   "reviews": 179,
+   "reviews": 195,
    "categories": [
     {
      "category": "praise",
-     "n": 96,
-     "share_pct": 54,
+     "n": 108,
+     "share_pct": 55,
      "high": 0
     },
     {
      "category": "account_access",
-     "n": 30,
-     "share_pct": 17,
-     "high": 24
+     "n": 31,
+     "share_pct": 16,
+     "high": 25
+    },
+    {
+     "category": "monetization",
+     "n": 13,
+     "share_pct": 7,
+     "high": 4
     },
     {
      "category": "feature_request",
      "n": 12,
-     "share_pct": 7,
+     "share_pct": 6,
      "high": 0
     },
     {
-     "category": "monetization",
-     "n": 11,
-     "share_pct": 6,
-     "high": 4
+     "category": "other",
+     "n": 8,
+     "share_pct": 4,
+     "high": 0
     },
     {
      "category": "ux_design",
      "n": 8,
      "share_pct": 4,
      "high": 1
-    },
-    {
-     "category": "other",
-     "n": 7,
-     "share_pct": 4,
-     "high": 0
     },
     {
      "category": "bug_crash",
@@ -452,6 +452,72 @@
     {
      "category": "core_experience",
      "n": 2,
+     "share_pct": 1,
+     "high": 0
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-14",
+   "reviews": 177,
+   "categories": [
+    {
+     "category": "praise",
+     "n": 95,
+     "share_pct": 54,
+     "high": 0
+    },
+    {
+     "category": "account_access",
+     "n": 33,
+     "share_pct": 19,
+     "high": 25
+    },
+    {
+     "category": "other",
+     "n": 18,
+     "share_pct": 10,
+     "high": 0
+    },
+    {
+     "category": "bug_crash",
+     "n": 11,
+     "share_pct": 6,
+     "high": 6
+    },
+    {
+     "category": "monetization",
+     "n": 8,
+     "share_pct": 5,
+     "high": 4
+    },
+    {
+     "category": "support",
+     "n": 4,
+     "share_pct": 2,
+     "high": 1
+    },
+    {
+     "category": "ux_design",
+     "n": 3,
+     "share_pct": 2,
+     "high": 0
+    },
+    {
+     "category": "ads",
+     "n": 2,
+     "share_pct": 1,
+     "high": 0
+    },
+    {
+     "category": "feature_request",
+     "n": 2,
+     "share_pct": 1,
+     "high": 0
+    },
+    {
+     "category": "core_experience",
+     "n": 1,
      "share_pct": 1,
      "high": 0
     }

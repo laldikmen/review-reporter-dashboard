@@ -1,5 +1,13 @@
 [
  {
+  "week": "2026-12-21",
+  "generated_at": "2026-12-21T08:05:00+00:00",
+  "headline": "Clash Royale launch/connection failures and Revolut account lockouts dominate high-severity feedback; Duolingo is stable but streak-freeze pricing irritates users",
+  "claims_kept": 6,
+  "claims_dropped": 0,
+  "alerts": 1
+ },
+ {
   "week": "2026-12-14",
   "generated_at": "2026-12-14T08:05:00+00:00",
   "headline": "Clash Royale login and loading failures grow on the newest version, Revolut account lockouts and closures rise, and Duolingo praise climbs",

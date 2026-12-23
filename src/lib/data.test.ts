@@ -42,8 +42,8 @@ describe("loaders accept the real exported data", () => {
       "revolut",
     ]);
     expect(weeks.length).toBeGreaterThan(0);
-    // The files agree with each other: meta's total is the number of reviews.
-    expect(reviews).toHaveLength(meta.reviews);
+    // The files agree with each other. Only classified reviews are loaded.
+    expect(reviews).toHaveLength(meta.labeled_reviews);
     expect(apps.reduce((sum, a) => sum + a.reviews, 0)).toBe(meta.reviews);
   });
 
@@ -132,6 +132,24 @@ describe("loaders reject malformed data with a clear message", () => {
     );
     expect(message).toContain("... and 15 more");
     expect(message.split("\n  - ")).toHaveLength(11); // header + 10 issues
+  });
+
+  it("leaves out a review the agent hasn't labeled, but not a half-labeled one", async () => {
+    const unlabel = { category: null, severity: null, sentiment: null };
+    await writeBroken<Review[]>("reviews.json", (reviews) => {
+      reviews.splice(3);
+      Object.assign(reviews[1], { ...unlabel, feature: null });
+    });
+    expect(await loadReviews(dir)).toHaveLength(2);
+
+    const half = path.join(dir, "half");
+    await mkdir(half);
+    const file = JSON.parse(
+      await readFile(path.join(dir, "reviews.json"), "utf8"),
+    );
+    file[1].severity = "high";
+    await writeFile(path.join(half, "reviews.json"), JSON.stringify(file));
+    await expect(loadReviews(half)).rejects.toThrow(/\[1\]\.severity/);
   });
 
   it("reports a file that is not valid JSON", async () => {

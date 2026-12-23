@@ -146,7 +146,7 @@ describe("searchReviews on the real data", async () => {
 
   it("lists review weeks newest first", () => {
     const weeks = reviewWeeks(reviews);
-    expect(weeks[0]).toBe("2026-12-07");
+    expect(new Set(weeks)).toEqual(new Set(reviews.map((r) => r.week_start)));
     expect(weeks).toEqual([...weeks].sort().reverse());
   });
 });

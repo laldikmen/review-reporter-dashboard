@@ -8,16 +8,35 @@ import {
   trendRows,
 } from "./chart-data";
 import { problemCategories } from "./insights";
+import type { Category, Trends } from "./schemas";
+
+// A fixed week, so a new export can't change what these tests expect.
+const cell = (category: Category, n: number) => ({
+  category,
+  n,
+  share_pct: n,
+  high: 0,
+});
+const weeks: Trends["weeks"] = [
+  { week_start: "2026-11-30", reviews: 100, categories: [cell("ads", 100)] },
+  {
+    week_start: "2026-12-07",
+    reviews: 100,
+    categories: [
+      cell("praise", 45),
+      cell("monetization", 20),
+      cell("core_experience", 15),
+      cell("bug_crash", 10),
+      cell("performance", 10),
+    ],
+  },
+];
 
 describe("pickTrendSeries", () => {
   it("puts the focus first, then the biggest other problem categories", async () => {
-    const [meta, trends] = await Promise.all([
-      loadMeta(),
-      loadTrends("clash-royale"),
-    ]);
     const series = pickTrendSeries(
-      trends.weeks,
-      problemCategories(meta),
+      weeks,
+      problemCategories(await loadMeta()),
       "bug_crash",
     );
     expect(series).toEqual([
@@ -44,13 +63,12 @@ describe("pickTrendSeries", () => {
 });
 
 describe("trendRows", () => {
-  it("fills weeks where a category is missing with 0%", async () => {
-    const trends = await loadTrends("clash-royale");
-    const rows = trendRows(trends.weeks, ["bug_crash", "ads"]);
+  it("fills weeks where a category is missing with 0%", () => {
+    const rows = trendRows(weeks, ["bug_crash", "ads"]);
     expect(rows.at(-1)).toMatchObject({
       week: "2026-12-07",
-      reviews: 296,
-      values: { bug_crash: { share: 10 }, ads: { share: 0, n: 0 } },
+      reviews: 100,
+      values: { bug_crash: { share: 10, n: 10 }, ads: { share: 0, n: 0 } },
     });
   });
 });
