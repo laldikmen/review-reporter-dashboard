@@ -97,7 +97,7 @@ page:
 
 **Tests**
 
-- **100 unit and component tests** (Vitest, Testing Library): data loading, search, filters, charts,
+- **106 unit and component tests** (Vitest, Testing Library): data loading, search, filters, charts,
   menus and tables.
 - **49 browser tests in each of Chromium, Firefox and WebKit** (Playwright), on phone and desktop
   sizes: what a visitor does, axe-core accessibility checks, and no sideways scrolling from 320 to
@@ -147,20 +147,28 @@ pnpm test:e2e   # browser tests, in Google Chrome and Firefox
 
 The browser tests need Playwright's Firefox once: `pnpm exec playwright install firefox`.
 
-**Update the data** after the agent's weekly run: copy its database and reports from Cloud Storage,
-export them from a checkout of [review-reporter](https://github.com/laldikmen/review-reporter), and open
-a pull request here. The checks then run on the new data.
+## Weekly data update
+
+Every Monday, after the agent's run, [a GitHub job](.github/workflows/weekly-data.yml) exports the new
+report and opens a pull request:
+
+1. It reads the agent's database from Google Cloud Storage. GitHub proves which repo and branch is
+   asking and gets read-only access for a few minutes, so there is no stored key.
+2. [A script](scripts/check-data-update.ts) compares the export with the current data. It stops if a
+   review disappeared, an old report changed, or the agent didn't run.
+3. The pull request gets the same checks as any other change. The site updates when I merge it.
+
+The connection is set up once, with
+[`scripts/connect-google-cloud.sh`](scripts/connect-google-cloud.sh). To export by hand, from a checkout
+of [review-reporter](https://github.com/laldikmen/review-reporter):
 
 ```bash
-mkdir -p /tmp/reviews
-gcloud storage cp "gs://<your-bucket>/reviews.duckdb" "gs://<your-bucket>/reports/*.md" /tmp/reviews/
-review-reporter export-dashboard --db /tmp/reviews/reviews.duckdb --reports /tmp/reviews \
-  --out ../review-reporter-dashboard/data
+review-reporter export-dashboard --out ../review-reporter-dashboard/data
 ```
 
 ## Limitations
 
-- **The data is a snapshot.** The agent runs every week, but the export is still a manual step.
+- **The data is up to a week old.** It changes once a week, with the agent's report.
 - **Search reads one JSON file** (2.5 MB) into the server's memory. That is fast for about 6,000 reviews; many
   more would need a database.
 - **Dark theme only,** as designed.

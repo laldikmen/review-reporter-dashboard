@@ -1,0 +1,106 @@
+# Brings the agent's newest weekly report into this repo as a pull request.
+# A person still decides: nothing reaches the live site until it is merged.
+name: Weekly data update
+
+on:
+  schedule:
+    # Mondays 09:30 UTC. The agent runs at 08:00 UTC and takes a few minutes.
+    - cron: "30 9 * * 1"
+  # Also by hand: Actions > Weekly data update > Run workflow.
+  workflow_dispatch:
+
+# Each job gets only what it needs.
+permissions: {}
+
+concurrency:
+  group: weekly-data
+
+jobs:
+  export:
+    name: Export from Google Cloud
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Lets GitHub prove to Google which repo and branch this is. Google
+      # answers with access that lasts minutes, so no key is stored anywhere.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: laldikmen/review-reporter
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[mcp]"
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ vars.GCP_PROJECT }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Copy the database and the reports (read-only access)
+        env:
+          BUCKET: ${{ vars.REVIEWS_BUCKET }}
+        run: |
+          mkdir "$RUNNER_TEMP/cloud"
+          gcloud storage cp "gs://$BUCKET/reviews.duckdb" "gs://$BUCKET/reports/*.md" "$RUNNER_TEMP/cloud/"
+      - run: |
+          review-reporter export-dashboard --out "$RUNNER_TEMP/data" \
+            --db "$RUNNER_TEMP/cloud/reviews.duckdb" --reports "$RUNNER_TEMP/cloud"
+      # Only the JSON the site publishes anyway, not the database.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: data
+          path: ${{ runner.temp }}/data
+          retention-days: 1
+          if-no-files-found: error
+
+  pull-request:
+    name: Open a pull request
+    needs: export
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      # To start the CI workflow, see below.
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: data
+          path: ${{ runner.temp }}/data
+      - name: Compare with the current data
+        id: check
+        run: node scripts/check-data-update.ts "$RUNNER_TEMP/data" data
+      - name: Open the pull request
+        if: steps.check.outputs.week != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK: ${{ steps.check.outputs.week }}
+          NEW_REVIEWS: ${{ steps.check.outputs.new_reviews }}
+        run: |
+          branch="data-$WEEK"
+          if git ls-remote --exit-code origin "refs/heads/$branch"; then
+            echo "Branch $branch already exists, so this report was already proposed."
+            exit 0
+          fi
+          git switch -c "$branch"
+          rm -r data
+          cp -R "$RUNNER_TEMP/data" data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Update the data to the $WEEK report"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Update the data to the $WEEK report" \
+            --body "Adds the weekly report of $WEEK and $NEW_REVIEWS new reviews. Exported by the weekly job. Older reports are unchanged and no review was lost."
+          # GitHub doesn't start other workflows for a pull request opened by
+          # a workflow, except when asked like this.
+          gh workflow run ci.yml --ref "$branch"
