@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Started by weekly-data.yml for the pull request it opens.
+  workflow_dispatch:
 
 # The jobs only read the code.
 permissions:
