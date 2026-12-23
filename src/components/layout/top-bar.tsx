@@ -17,11 +17,10 @@ export function TopBar({
 }) {
   const all: Crumb[] = [{ label: "Dashboard", href: "/" }, ...crumbs];
   return (
-    <div className="mb-4 flex min-h-12 items-center gap-4 lg:mb-6">
-      <nav
-        aria-label="Breadcrumb"
-        className={crumbs.length < 2 ? "hidden lg:block" : ""}
-      >
+    <div
+      className={`mb-4 flex min-h-12 items-center gap-4 lg:mb-6 ${crumbs.length < 2 ? "max-lg:hidden" : ""}`}
+    >
+      <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center text-ui lg:text-body">
           {all.map((crumb, index) => {
             const last = index === all.length - 1;
