@@ -64,6 +64,25 @@ test("typing a search updates the URL and the results", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("typing on during a slow search loses no letters", async ({ page }) => {
+  await page.goto("/reviews");
+  // Every search result takes a second to arrive.
+  await page.route(/\/reviews\?.*_rsc=/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+  const search = page.getByRole("main").getByRole("searchbox", {
+    name: isPhone() ? "Search review text" : "Search text",
+  });
+  await search.pressSequentially("crash");
+  await page.waitForRequest(/q=crash&?.*_rsc=/);
+  // Finish the word just before that first result arrives.
+  await page.waitForTimeout(850);
+  await search.pressSequentially("es", { delay: 60 });
+  await expect(page).toHaveURL(/[?&]q=crashes(&|$)/);
+  await expect(search).toHaveValue("crashes");
+});
+
 test("phones filter in a sheet that keeps keyboard focus", async ({ page }) => {
   test.skip(!isPhone(), "Desktop shows the filters on the page.");
   await page.goto("/reviews");

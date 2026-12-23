@@ -62,6 +62,47 @@ describe("FilterBar (desktop)", () => {
     );
     expect(router.replace).toHaveBeenCalledTimes(1);
   });
+
+  it("keeps what was typed while an earlier search was loading", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <FilterBar filters={filters} options={options} />,
+    );
+    const field = screen.getByLabelText("Search text");
+    await user.type(field, "crash");
+    await waitFor(() => expect(router.replace).toHaveBeenCalledTimes(1));
+
+    // The visitor types on, and only then the first search arrives.
+    await user.type(field, "es");
+    rerender(
+      <FilterBar filters={{ ...filters, q: "crash" }} options={options} />,
+    );
+    expect(field).toHaveValue("crashes");
+    await waitFor(() =>
+      expect(router.replace).toHaveBeenLastCalledWith(
+        "/reviews?q=crashes&category=bug_crash",
+        { scroll: false },
+      ),
+    );
+  });
+
+  it("follows the URL when the search changes elsewhere", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <FilterBar filters={filters} options={options} />,
+    );
+    const field = screen.getByLabelText("Search text");
+    const show = (q?: string) =>
+      rerender(<FilterBar filters={{ ...filters, q }} options={options} />);
+
+    await user.type(field, "audio");
+    await waitFor(() => expect(router.replace).toHaveBeenCalledTimes(1));
+    show("audio"); // our search arrived
+    show(undefined); // its chip was removed
+    expect(field).toHaveValue("");
+    show("audio"); // forward button
+    expect(field).toHaveValue("audio");
+  });
 });
 
 describe("FilterSheet (phones)", () => {
