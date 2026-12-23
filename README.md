@@ -16,9 +16,13 @@ pnpm install
 pnpm dev        # http://localhost:3000
 pnpm test       # unit tests
 pnpm build      # production build
+pnpm test:e2e   # browser tests, in Google Chrome and Firefox
 ```
 
-Vercel deploys every push to `main`.
+The browser tests need Playwright's Firefox once: `pnpm exec playwright install firefox`.
+
+GitHub Actions runs every check on each pull request and push to `main`, and the browser tests also
+in WebKit, Safari's engine. Vercel deploys every push to `main`.
 
 ## Quality checks
 
