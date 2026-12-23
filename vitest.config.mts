@@ -12,7 +12,7 @@ export default defineConfig({
     // Plain Node by default. Component tests opt in to a browser-like DOM with
     // a "// @vitest-environment jsdom" comment at the top of the file.
     environment: "node",
-    include: ["src/**/*.test.{ts,tsx}"],
+    include: ["{src,scripts}/**/*.test.{ts,tsx}"],
     setupFiles: ["src/test/setup.ts"],
   },
 });
