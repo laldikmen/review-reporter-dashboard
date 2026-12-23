@@ -1,10 +1,10 @@
 {
- "exported_at": "2026-12-19T11:48:30.846259+00:00",
- "as_of": "2026-12-14T08:05:00+00:00",
+ "exported_at": "2026-12-23T19:31:52.907106+00:00",
+ "as_of": "2026-12-21T08:05:00+00:00",
  "label_model": "claude-haiku-5-5",
  "prompt_version": "v2",
- "reviews": 5431,
- "labeled_reviews": 5431,
+ "reviews": 6272,
+ "labeled_reviews": 6271,
  "categories": {
   "bug_crash": "The app crashes, freezes, fails to load, shows network or connection errors, or something is clearly broken. Includes progress lost because of a bug or an update.",
   "performance": "Slowness, lag, battery drain, overheating, large download size. Network or connection errors are bug_crash, not performance.",

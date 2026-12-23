@@ -1,6 +1,6 @@
 {
  "app": "revolut",
- "comparisons_tested": 32,
+ "comparisons_tested": 31,
  "stores": [
   {
    "store": "apple",
@@ -29,8 +29,8 @@
      "newest_pct": 10,
      "previous_n": 1,
      "previous_pct": 1,
-     "p_adjusted": 0.7854575002462326,
-     "p_text": "p = 0.785",
+     "p_adjusted": 0.7601201615286123,
+     "p_text": "p = 0.760",
      "is_alert": false
     },
     {
@@ -98,106 +98,86 @@
   {
    "store": "play",
    "newest": {
-    "version": "10.159",
-    "reviews": 106
+    "version": "10.160.2",
+    "reviews": 81
    },
    "previous": {
-    "version": "10.158",
-    "reviews": 91
+    "version": "10.160.1",
+    "reviews": 35
    },
    "categories": [
     {
      "category": "praise",
-     "newest_n": 59,
-     "newest_pct": 56,
-     "previous_n": 49,
-     "previous_pct": 54,
+     "newest_n": 41,
+     "newest_pct": 51,
+     "previous_n": 21,
+     "previous_pct": 60,
      "p_adjusted": null,
      "p_text": null,
      "is_alert": false
     },
     {
      "category": "account_access",
-     "newest_n": 14,
-     "newest_pct": 13,
-     "previous_n": 17,
-     "previous_pct": 19,
-     "p_adjusted": 1.0,
-     "p_text": "p = 1.000",
-     "is_alert": false
-    },
-    {
-     "category": "monetization",
-     "newest_n": 8,
-     "newest_pct": 8,
-     "previous_n": 7,
-     "previous_pct": 8,
-     "p_adjusted": 1.0,
-     "p_text": "p = 1.000",
-     "is_alert": false
-    },
-    {
-     "category": "feature_request",
-     "newest_n": 6,
-     "newest_pct": 6,
-     "previous_n": 1,
-     "previous_pct": 1,
-     "p_adjusted": null,
-     "p_text": null,
-     "is_alert": false
-    },
-    {
-     "category": "ux_design",
-     "newest_n": 5,
-     "newest_pct": 5,
-     "previous_n": 3,
-     "previous_pct": 3,
+     "newest_n": 17,
+     "newest_pct": 21,
+     "previous_n": 5,
+     "previous_pct": 14,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
      "category": "other",
-     "newest_n": 4,
-     "newest_pct": 4,
-     "previous_n": 3,
-     "previous_pct": 3,
+     "newest_n": 10,
+     "newest_pct": 12,
+     "previous_n": 2,
+     "previous_pct": 6,
      "p_adjusted": null,
      "p_text": null,
      "is_alert": false
     },
     {
-     "category": "support",
-     "newest_n": 4,
-     "newest_pct": 4,
-     "previous_n": 3,
-     "previous_pct": 3,
-     "p_adjusted": 1.0,
-     "p_text": "p = 1.000",
-     "is_alert": false
-    },
-    {
      "category": "bug_crash",
      "newest_n": 3,
-     "newest_pct": 3,
-     "previous_n": 6,
-     "previous_pct": 7,
+     "newest_pct": 4,
+     "previous_n": 4,
+     "previous_pct": 11,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
-     "category": "core_experience",
-     "newest_n": 2,
-     "newest_pct": 2,
-     "previous_n": 1,
-     "previous_pct": 1,
+     "category": "monetization",
+     "newest_n": 3,
+     "newest_pct": 4,
+     "previous_n": 0,
+     "previous_pct": 0,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
      "category": "ads",
+     "newest_n": 2,
+     "newest_pct": 2,
+     "previous_n": 0,
+     "previous_pct": 0,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "support",
+     "newest_n": 2,
+     "newest_pct": 2,
+     "previous_n": 1,
+     "previous_pct": 3,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "core_experience",
      "newest_n": 1,
      "newest_pct": 1,
      "previous_n": 0,
@@ -207,11 +187,21 @@
      "is_alert": false
     },
     {
-     "category": "performance",
+     "category": "feature_request",
+     "newest_n": 1,
+     "newest_pct": 1,
      "previous_n": 1,
-     "previous_pct": 1,
-     "newest_n": 0,
-     "newest_pct": 0,
+     "previous_pct": 3,
+     "p_adjusted": null,
+     "p_text": null,
+     "is_alert": false
+    },
+    {
+     "category": "ux_design",
+     "newest_n": 1,
+     "newest_pct": 1,
+     "previous_n": 1,
+     "previous_pct": 3,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false

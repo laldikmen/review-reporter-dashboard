@@ -186,6 +186,60 @@
      "high": 0
     }
    ]
+  },
+  {
+   "week_start": "2026-12-14",
+   "reviews": 300,
+   "categories": [
+    {
+     "category": "praise",
+     "n": 240,
+     "share_pct": 80,
+     "high": 0
+    },
+    {
+     "category": "feature_request",
+     "n": 17,
+     "share_pct": 6,
+     "high": 0
+    },
+    {
+     "category": "core_experience",
+     "n": 13,
+     "share_pct": 4,
+     "high": 0
+    },
+    {
+     "category": "monetization",
+     "n": 12,
+     "share_pct": 4,
+     "high": 2
+    },
+    {
+     "category": "other",
+     "n": 6,
+     "share_pct": 2,
+     "high": 0
+    },
+    {
+     "category": "bug_crash",
+     "n": 5,
+     "share_pct": 2,
+     "high": 1
+    },
+    {
+     "category": "ads",
+     "n": 4,
+     "share_pct": 1,
+     "high": 0
+    },
+    {
+     "category": "ux_design",
+     "n": 3,
+     "share_pct": 1,
+     "high": 0
+    }
+   ]
   }
  ]
 }

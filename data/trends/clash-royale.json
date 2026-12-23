@@ -300,6 +300,60 @@
      "high": 1
     }
    ]
+  },
+  {
+   "week_start": "2026-12-14",
+   "reviews": 347,
+   "categories": [
+    {
+     "category": "praise",
+     "n": 118,
+     "share_pct": 34,
+     "high": 0
+    },
+    {
+     "category": "core_experience",
+     "n": 71,
+     "share_pct": 20,
+     "high": 0
+    },
+    {
+     "category": "monetization",
+     "n": 61,
+     "share_pct": 18,
+     "high": 0
+    },
+    {
+     "category": "other",
+     "n": 43,
+     "share_pct": 12,
+     "high": 0
+    },
+    {
+     "category": "bug_crash",
+     "n": 22,
+     "share_pct": 6,
+     "high": 13
+    },
+    {
+     "category": "feature_request",
+     "n": 20,
+     "share_pct": 6,
+     "high": 0
+    },
+    {
+     "category": "performance",
+     "n": 11,
+     "share_pct": 3,
+     "high": 1
+    },
+    {
+     "category": "account_access",
+     "n": 1,
+     "share_pct": 0,
+     "high": 1
+    }
+   ]
   }
  ]
 }

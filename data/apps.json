@@ -3,31 +3,31 @@
   "id": "clash-royale",
   "name": "Clash Royale",
   "category": "game",
-  "reviews": 1801,
+  "reviews": 2148,
   "stores": [
    {
     "store": "apple",
-    "reviews": 636,
-    "avg_rating": 2.75,
+    "reviews": 686,
+    "avg_rating": 2.72,
     "first_review": "2026-11-13",
-    "last_review": "2026-12-04"
+    "last_review": "2026-12-20"
    },
    {
     "store": "play",
-    "reviews": 1165,
-    "avg_rating": 3.05,
+    "reviews": 1462,
+    "avg_rating": 3.04,
     "first_review": "2026-11-19",
-    "last_review": "2026-12-13"
+    "last_review": "2026-12-20"
    }
   ],
   "last_7_days": {
-   "reviews": 296,
-   "avg_rating": 2.97,
-   "low_rating_share_pct": 46,
+   "reviews": 347,
+   "avg_rating": 2.89,
+   "low_rating_share_pct": 48,
    "top_problem": {
-    "category": "monetization",
-    "n": 52,
-    "share_pct": 18
+    "category": "core_experience",
+    "n": 71,
+    "share_pct": 20
    }
   }
  },
@@ -35,7 +35,7 @@
   "id": "duolingo",
   "name": "Duolingo",
   "category": "education",
-  "reviews": 2290,
+  "reviews": 2590,
   "stores": [
    {
     "store": "apple",
@@ -46,20 +46,20 @@
    },
    {
     "store": "play",
-    "reviews": 1690,
-    "avg_rating": 4.44,
+    "reviews": 1990,
+    "avg_rating": 4.45,
     "first_review": "2026-11-25",
-    "last_review": "2026-12-13"
+    "last_review": "2026-12-20"
    }
   ],
   "last_7_days": {
    "reviews": 300,
-   "avg_rating": 4.47,
-   "low_rating_share_pct": 8,
+   "avg_rating": 4.52,
+   "low_rating_share_pct": 7,
    "top_problem": {
     "category": "core_experience",
-    "n": 10,
-    "share_pct": 3
+    "n": 13,
+    "share_pct": 4
    }
   }
  },
@@ -67,7 +67,7 @@
   "id": "revolut",
   "name": "Revolut",
   "category": "finance",
-  "reviews": 1340,
+  "reviews": 1534,
   "stores": [
    {
     "store": "apple",
@@ -78,20 +78,20 @@
    },
    {
     "store": "play",
-    "reviews": 946,
-    "avg_rating": 3.64,
+    "reviews": 1140,
+    "avg_rating": 3.62,
     "first_review": "2026-11-15",
-    "last_review": "2026-12-13"
+    "last_review": "2026-12-20"
    }
   ],
   "last_7_days": {
    "reviews": 173,
-   "avg_rating": 3.6,
-   "low_rating_share_pct": 31,
+   "avg_rating": 3.43,
+   "low_rating_share_pct": 36,
    "top_problem": {
     "category": "account_access",
-    "n": 29,
-    "share_pct": 17
+    "n": 33,
+    "share_pct": 19
    }
   }
  }
