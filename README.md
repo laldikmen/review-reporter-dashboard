@@ -14,8 +14,8 @@
 [Review Reporter](https://github.com/laldikmen/review-reporter) is an LLM agent that classifies app
 store reviews of Clash Royale, Revolut and Duolingo and posts a cited weekly report to Slack. Slack is
 good for one report, but not for looking back, comparing versions or reading the reviews behind a
-claim. This dashboard does that: past reports, release alerts, each app's trends, and a search over all
-5,431 classified reviews.
+claim. This dashboard does that: past reports, release alerts, each app's trends, and a search over
+more than 6,000 classified reviews.
 
 <p align="center">
   <img src="docs/screenshots/overview-phone.png" width="24%" alt="Overview on a phone">
@@ -97,7 +97,7 @@ page:
 
 **Tests**
 
-- **98 unit and component tests** (Vitest, Testing Library): data loading, search, filters, charts,
+- **100 unit and component tests** (Vitest, Testing Library): data loading, search, filters, charts,
   menus and tables.
 - **49 browser tests in each of Chromium, Firefox and WebKit** (Playwright), on phone and desktop
   sizes: what a visitor does, axe-core accessibility checks, and no sideways scrolling from 320 to
@@ -147,17 +147,21 @@ pnpm test:e2e   # browser tests, in Google Chrome and Firefox
 
 The browser tests need Playwright's Firefox once: `pnpm exec playwright install firefox`.
 
-**Update the data** from a checkout of
-[review-reporter](https://github.com/laldikmen/review-reporter), then open a pull request here:
+**Update the data** after the agent's weekly run: copy its database and reports from Cloud Storage,
+export them from a checkout of [review-reporter](https://github.com/laldikmen/review-reporter), and open
+a pull request here. The checks then run on the new data.
 
 ```bash
-review-reporter export-dashboard --out ../review-reporter-dashboard/data
+mkdir -p /tmp/reviews
+gcloud storage cp "gs://<your-bucket>/reviews.duckdb" "gs://<your-bucket>/reports/*.md" /tmp/reviews/
+review-reporter export-dashboard --db /tmp/reviews/reviews.duckdb --reports /tmp/reviews \
+  --out ../review-reporter-dashboard/data
 ```
 
 ## Limitations
 
 - **The data is a snapshot.** The agent runs every week, but the export is still a manual step.
-- **Search reads one JSON file** (2 MB) into the server's memory. That is fast for 5,431 reviews; many
+- **Search reads one JSON file** (2.5 MB) into the server's memory. That is fast for about 6,000 reviews; many
   more would need a database.
 - **Dark theme only,** as designed.
 
