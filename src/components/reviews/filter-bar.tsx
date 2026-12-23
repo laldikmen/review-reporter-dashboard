@@ -188,25 +188,35 @@ function SearchInput({
   onSearch: (q: string | undefined) => void;
 }) {
   const [text, setText] = useState(value);
+  // Searches we sent whose results haven't arrived yet, oldest first.
+  const [sent, setSent] = useState<string[]>([]);
   // When the URL changes from elsewhere (a removed chip, back button), show
-  // its value. Comparing with the previous value during render is React's
-  // recommended way to do this.
+  // its value. But when it changes because our own search arrived, leave the
+  // field alone: on a slow connection the visitor has typed on since then.
+  // Comparing with the previous value during render is React's recommended
+  // way to do this.
   const [prevValue, setPrevValue] = useState(value);
   if (value !== prevValue) {
     setPrevValue(value);
-    setText(value);
+    const arrived = sent.lastIndexOf(value);
+    setSent(arrived === -1 ? [] : sent.slice(arrived + 1));
+    if (arrived === -1) setText(value);
   }
 
-  const onSearchRef = useRef(onSearch);
+  function search(q: string) {
+    if (q !== value) setSent((earlier) => [...earlier, q]);
+    onSearch(q || undefined);
+  }
+  const searchRef = useRef(search);
   useEffect(() => {
-    onSearchRef.current = onSearch;
+    searchRef.current = search;
   });
 
   // Debounce: search once typing has paused, not on every key press.
   useEffect(() => {
     if (text.trim() === value) return;
     const timer = setTimeout(
-      () => onSearchRef.current(text.trim() || undefined),
+      () => searchRef.current(text.trim()),
       SEARCH_DELAY_MS,
     );
     return () => clearTimeout(timer);
@@ -227,8 +237,7 @@ function SearchInput({
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
           // Enter searches right away.
-          if (event.key === "Enter")
-            onSearchRef.current(text.trim() || undefined);
+          if (event.key === "Enter") search(text.trim());
         }}
         placeholder="Search review text"
         autoComplete="off"
@@ -240,7 +249,7 @@ function SearchInput({
           aria-label="Clear search"
           onClick={() => {
             setText("");
-            onSearchRef.current(undefined);
+            search("");
           }}
           className="-mr-2 grid size-9 place-items-center rounded-pill text-muted hover:text-text"
         >
