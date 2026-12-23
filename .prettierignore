@@ -2,3 +2,5 @@
 data/
 pnpm-lock.yaml
 .next/
+playwright-report/
+test-results/
