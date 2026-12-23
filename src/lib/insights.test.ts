@@ -26,7 +26,7 @@ const report = await loadReport("2026-12-14");
 const byId = indexReviews(reviews);
 
 describe("week totals", () => {
-  it("match the report and the reviews file", () => {
+  it("add up the report's counts", () => {
     const { total, byApp } = weekTotals(report);
     expect(total).toBe(769);
     expect(Object.fromEntries(byApp)).toEqual({
@@ -34,8 +34,15 @@ describe("week totals", () => {
       duolingo: 300,
       revolut: 173,
     });
-    // The report's counts and the raw reviews agree on the same 7 days.
-    expect(reviewsInReportWeek(report, reviews)).toHaveLength(total);
+  });
+
+  it("agree with the reviews file for the newest report", async () => {
+    // The Overview shows both together. For older reports they can differ:
+    // stores list some reviews days late, after the report was posted.
+    const newest = await loadReport(weeks[0]!.week);
+    expect(reviewsInReportWeek(newest, reviews)).toHaveLength(
+      weekTotals(newest).total,
+    );
   });
 
   it("rank categories and mark problems", () => {

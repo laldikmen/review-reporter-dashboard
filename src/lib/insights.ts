@@ -69,8 +69,9 @@ export function weekTotals(report: Report): {
 }
 
 /**
- * The reviews a report covers: the 7 days before it was generated. (This is
- * the window that gives the report's own totals, e.g. 769 for 14 Dec.)
+ * The reviews from the 7 days before a report. For the newest report they add
+ * up to its own totals. Use it only for that one: stores list some reviews
+ * late, so an older week can gain reviews after its report was posted.
  */
 export function reviewsInReportWeek(
   report: Report,
