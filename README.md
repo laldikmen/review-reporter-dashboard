@@ -17,9 +17,12 @@ good for one report, but not for looking back, comparing versions or reading the
 claim. This dashboard does that: past reports, release alerts, each app's trends, and a search over all
 5,431 classified reviews.
 
-| Overview                                                    | Report                                                           | Reviews                                                                                   | Filters                                                                                                        |
-| ----------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| ![Overview on a phone](docs/screenshots/overview-phone.png) | ![A weekly report on a phone](docs/screenshots/report-phone.png) | ![Review search on a phone, with one card per review](docs/screenshots/reviews-phone.png) | ![Filter sheet on a phone, with a button that shows the number of results](docs/screenshots/filters-phone.png) |
+<p align="center">
+  <img src="docs/screenshots/overview-phone.png" width="24%" alt="Overview on a phone">
+  <img src="docs/screenshots/report-phone.png" width="24%" alt="A weekly report on a phone">
+  <img src="docs/screenshots/reviews-phone.png" width="24%" alt="Review search on a phone, with one card per review">
+  <img src="docs/screenshots/filters-phone.png" width="24%" alt="Filter sheet on a phone, with a button that shows the number of results">
+</p>
 
 <details>
 <summary>More screenshots: an app page and the review search on desktop</summary>
@@ -33,20 +36,17 @@ claim. This dashboard does that: past reports, release alerts, each app's trends
 ## How it works
 
 ```mermaid
-flowchart LR
-    subgraph agent["review-reporter (Python)"]
-        DB[(DuckDB)] --> EX["export-dashboard<br/>read-only"]
-    end
-    EX --> JSON["data/*.json<br/>in this repo"]
+flowchart TB
+    DB[("review-reporter<br/>DuckDB database")] -->|"export-dashboard, read-only"| JSON["data/*.json in this repo"]
     JSON --> ZOD{"Zod schemas"}
-    ZOD -->|"doesn't match"| FAIL["build fails"]
-    ZOD -->|valid| STATIC["Static and ISR pages<br/>built ahead of time"]
-    ZOD -->|valid| SEARCH["Review search<br/>on the server"]
+    ZOD -->|"doesn't match"| FAIL["Build fails"]
+    ZOD -->|valid| STATIC["Static and ISR pages,<br/>built ahead of time"]
+    ZOD -->|valid| SEARCH["Review search,<br/>on the server"]
     SEARCH --> PAGE["/reviews"]
     SEARCH --> API["/api/reviews"]
-    STATIC --> B[Browser]
+    STATIC --> B["Browser"]
     PAGE --> B
-    API -->|"load more,<br/>filter counts"| B
+    API -->|"load more, filter counts"| B
 ```
 
 - **Numbers come only from the export.** The site shows, sums or compares them, and past reports appear
