@@ -1,5 +1,13 @@
 [
  {
+  "week": "2026-12-28",
+  "generated_at": "2026-12-28T08:05:00+00:00",
+  "headline": "Revolut account lockouts and verification friction dominate high-severity feedback, Clash Royale praise rose 10 pts, and Duolingo praise fell 11 pts.",
+  "claims_kept": 6,
+  "claims_dropped": 0,
+  "alerts": 0
+ },
+ {
   "week": "2026-12-21",
   "generated_at": "2026-12-21T08:05:00+00:00",
   "headline": "Clash Royale launch/connection failures and Revolut account lockouts dominate high-severity feedback; Duolingo is stable but streak-freeze pricing irritates users",

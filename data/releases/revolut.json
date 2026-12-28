@@ -1,6 +1,6 @@
 {
  "app": "revolut",
- "comparisons_tested": 31,
+ "comparisons_tested": 32,
  "stores": [
   {
    "store": "apple",
@@ -29,8 +29,8 @@
      "newest_pct": 10,
      "previous_n": 1,
      "previous_pct": 1,
-     "p_adjusted": 0.7601201615286123,
-     "p_text": "p = 0.760",
+     "p_adjusted": 0.7854575002462326,
+     "p_text": "p = 0.785",
      "is_alert": false
     },
     {
@@ -98,110 +98,110 @@
   {
    "store": "play",
    "newest": {
-    "version": "10.160.2",
-    "reviews": 81
+    "version": "10.161",
+    "reviews": 108
    },
    "previous": {
-    "version": "10.160.1",
-    "reviews": 35
+    "version": "10.160.2",
+    "reviews": 90
    },
    "categories": [
     {
      "category": "praise",
-     "newest_n": 41,
-     "newest_pct": 51,
-     "previous_n": 21,
-     "previous_pct": 60,
+     "newest_n": 58,
+     "newest_pct": 54,
+     "previous_n": 46,
+     "previous_pct": 51,
      "p_adjusted": null,
      "p_text": null,
      "is_alert": false
     },
     {
      "category": "account_access",
-     "newest_n": 17,
-     "newest_pct": 21,
-     "previous_n": 5,
-     "previous_pct": 14,
-     "p_adjusted": 1.0,
-     "p_text": "p = 1.000",
-     "is_alert": false
-    },
-    {
-     "category": "other",
-     "newest_n": 10,
-     "newest_pct": 12,
-     "previous_n": 2,
-     "previous_pct": 6,
-     "p_adjusted": null,
-     "p_text": null,
-     "is_alert": false
-    },
-    {
-     "category": "bug_crash",
-     "newest_n": 3,
-     "newest_pct": 4,
-     "previous_n": 4,
-     "previous_pct": 11,
+     "newest_n": 16,
+     "newest_pct": 15,
+     "previous_n": 17,
+     "previous_pct": 19,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
      "category": "monetization",
-     "newest_n": 3,
-     "newest_pct": 4,
-     "previous_n": 0,
-     "previous_pct": 0,
+     "newest_n": 9,
+     "newest_pct": 8,
+     "previous_n": 4,
+     "previous_pct": 4,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
-     "category": "ads",
-     "newest_n": 2,
-     "newest_pct": 2,
-     "previous_n": 0,
-     "previous_pct": 0,
-     "p_adjusted": 1.0,
-     "p_text": "p = 1.000",
-     "is_alert": false
-    },
-    {
-     "category": "support",
-     "newest_n": 2,
-     "newest_pct": 2,
-     "previous_n": 1,
+     "category": "bug_crash",
+     "newest_n": 6,
+     "newest_pct": 6,
+     "previous_n": 3,
      "previous_pct": 3,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "ux_design",
+     "newest_n": 6,
+     "newest_pct": 6,
+     "previous_n": 1,
+     "previous_pct": 1,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
      "category": "core_experience",
-     "newest_n": 1,
-     "newest_pct": 1,
-     "previous_n": 0,
-     "previous_pct": 0,
+     "newest_n": 4,
+     "newest_pct": 4,
+     "previous_n": 2,
+     "previous_pct": 2,
+     "p_adjusted": 1.0,
+     "p_text": "p = 1.000",
+     "is_alert": false
+    },
+    {
+     "category": "support",
+     "newest_n": 4,
+     "newest_pct": 4,
+     "previous_n": 3,
+     "previous_pct": 3,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
     },
     {
      "category": "feature_request",
-     "newest_n": 1,
-     "newest_pct": 1,
+     "newest_n": 3,
+     "newest_pct": 3,
      "previous_n": 1,
-     "previous_pct": 3,
+     "previous_pct": 1,
      "p_adjusted": null,
      "p_text": null,
      "is_alert": false
     },
     {
-     "category": "ux_design",
-     "newest_n": 1,
-     "newest_pct": 1,
-     "previous_n": 1,
-     "previous_pct": 3,
+     "category": "other",
+     "newest_n": 2,
+     "newest_pct": 2,
+     "previous_n": 11,
+     "previous_pct": 12,
+     "p_adjusted": null,
+     "p_text": null,
+     "is_alert": false
+    },
+    {
+     "category": "ads",
+     "previous_n": 2,
+     "previous_pct": 2,
+     "newest_n": 0,
+     "newest_pct": 0,
      "p_adjusted": 1.0,
      "p_text": "p = 1.000",
      "is_alert": false
