@@ -3,42 +3,42 @@
  "weeks": [
   {
    "week_start": "2026-10-19",
-   "reviews": 15,
+   "reviews": 16,
    "categories": [
     {
      "category": "praise",
-     "n": 12,
-     "share_pct": 80,
+     "n": 13,
+     "share_pct": 81,
      "high": 0
     },
     {
      "category": "account_access",
      "n": 1,
-     "share_pct": 7,
+     "share_pct": 6,
      "high": 0
     },
     {
      "category": "monetization",
      "n": 1,
-     "share_pct": 7,
+     "share_pct": 6,
      "high": 0
     },
     {
      "category": "support",
      "n": 1,
-     "share_pct": 7,
+     "share_pct": 6,
      "high": 0
     }
    ]
   },
   {
    "week_start": "2026-10-26",
-   "reviews": 61,
+   "reviews": 60,
    "categories": [
     {
      "category": "praise",
-     "n": 51,
-     "share_pct": 84,
+     "n": 50,
+     "share_pct": 83,
      "high": 0
     },
     {
@@ -81,11 +81,11 @@
   },
   {
    "week_start": "2026-11-02",
-   "reviews": 60,
+   "reviews": 63,
    "categories": [
     {
      "category": "praise",
-     "n": 45,
+     "n": 47,
      "share_pct": 75,
      "high": 0
     },
@@ -98,7 +98,7 @@
     {
      "category": "feature_request",
      "n": 4,
-     "share_pct": 7,
+     "share_pct": 6,
      "high": 0
     },
     {
@@ -106,6 +106,12 @@
      "n": 2,
      "share_pct": 3,
      "high": 1
+    },
+    {
+     "category": "ux_design",
+     "n": 2,
+     "share_pct": 3,
+     "high": 0
     },
     {
      "category": "core_experience",
@@ -124,23 +130,23 @@
      "n": 1,
      "share_pct": 2,
      "high": 0
-    },
-    {
-     "category": "ux_design",
-     "n": 1,
-     "share_pct": 2,
-     "high": 0
     }
    ]
   },
   {
    "week_start": "2026-11-09",
-   "reviews": 80,
+   "reviews": 79,
    "categories": [
     {
      "category": "praise",
-     "n": 67,
-     "share_pct": 84,
+     "n": 65,
+     "share_pct": 82,
+     "high": 0
+    },
+    {
+     "category": "feature_request",
+     "n": 3,
+     "share_pct": 4,
      "high": 0
     },
     {
@@ -152,19 +158,19 @@
     {
      "category": "account_access",
      "n": 2,
-     "share_pct": 2,
+     "share_pct": 3,
      "high": 2
     },
     {
-     "category": "feature_request",
+     "category": "monetization",
      "n": 2,
-     "share_pct": 2,
-     "high": 0
+     "share_pct": 3,
+     "high": 2
     },
     {
      "category": "support",
      "n": 2,
-     "share_pct": 2,
+     "share_pct": 3,
      "high": 0
     },
     {
@@ -178,29 +184,17 @@
      "n": 1,
      "share_pct": 1,
      "high": 1
-    },
-    {
-     "category": "monetization",
-     "n": 1,
-     "share_pct": 1,
-     "high": 1
-    },
-    {
-     "category": "ux_design",
-     "n": 1,
-     "share_pct": 1,
-     "high": 0
     }
    ]
   },
   {
    "week_start": "2026-11-16",
-   "reviews": 351,
+   "reviews": 357,
    "categories": [
     {
      "category": "praise",
-     "n": 250,
-     "share_pct": 71,
+     "n": 256,
+     "share_pct": 72,
      "high": 0
     },
     {
@@ -211,15 +205,15 @@
     },
     {
      "category": "monetization",
-     "n": 19,
+     "n": 18,
      "share_pct": 5,
-     "high": 12
+     "high": 11
     },
     {
      "category": "bug_crash",
-     "n": 16,
+     "n": 17,
      "share_pct": 5,
-     "high": 11
+     "high": 12
     },
     {
      "category": "other",
@@ -243,7 +237,7 @@
      "category": "feature_request",
      "n": 5,
      "share_pct": 1,
-     "high": 0
+     "high": 1
     },
     {
      "category": "core_experience",
@@ -255,12 +249,12 @@
   },
   {
    "week_start": "2026-11-23",
-   "reviews": 325,
+   "reviews": 324,
    "categories": [
     {
      "category": "praise",
-     "n": 184,
-     "share_pct": 57,
+     "n": 183,
+     "share_pct": 56,
      "high": 0
     },
     {
@@ -283,7 +277,7 @@
     },
     {
      "category": "other",
-     "n": 16,
+     "n": 17,
      "share_pct": 5,
      "high": 0
     },
@@ -295,9 +289,9 @@
     },
     {
      "category": "feature_request",
-     "n": 9,
-     "share_pct": 3,
-     "high": 1
+     "n": 8,
+     "share_pct": 2,
+     "high": 0
     },
     {
      "category": "core_experience",
@@ -321,11 +315,11 @@
   },
   {
    "week_start": "2026-11-30",
-   "reviews": 269,
+   "reviews": 264,
    "categories": [
     {
      "category": "praise",
-     "n": 156,
+     "n": 153,
      "share_pct": 58,
      "high": 0
     },
@@ -343,15 +337,15 @@
     },
     {
      "category": "other",
-     "n": 16,
+     "n": 15,
      "share_pct": 6,
      "high": 0
     },
     {
      "category": "bug_crash",
-     "n": 13,
+     "n": 12,
      "share_pct": 5,
-     "high": 11
+     "high": 10
     },
     {
      "category": "support",
@@ -393,11 +387,11 @@
   },
   {
    "week_start": "2026-12-07",
-   "reviews": 195,
+   "reviews": 194,
    "categories": [
     {
      "category": "praise",
-     "n": 108,
+     "n": 107,
      "share_pct": 55,
      "high": 0
     },
@@ -459,23 +453,23 @@
   },
   {
    "week_start": "2026-12-14",
-   "reviews": 177,
+   "reviews": 191,
    "categories": [
     {
      "category": "praise",
-     "n": 95,
+     "n": 103,
      "share_pct": 54,
      "high": 0
     },
     {
      "category": "account_access",
-     "n": 33,
-     "share_pct": 19,
-     "high": 25
+     "n": 34,
+     "share_pct": 18,
+     "high": 26
     },
     {
      "category": "other",
-     "n": 18,
+     "n": 19,
      "share_pct": 10,
      "high": 0
     },
@@ -487,19 +481,19 @@
     },
     {
      "category": "monetization",
-     "n": 8,
+     "n": 10,
      "share_pct": 5,
-     "high": 4
+     "high": 5
     },
     {
      "category": "support",
-     "n": 4,
-     "share_pct": 2,
+     "n": 5,
+     "share_pct": 3,
      "high": 1
     },
     {
      "category": "ux_design",
-     "n": 3,
+     "n": 4,
      "share_pct": 2,
      "high": 0
     },
@@ -519,6 +513,66 @@
      "category": "core_experience",
      "n": 1,
      "share_pct": 1,
+     "high": 0
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-21",
+   "reviews": 151,
+   "categories": [
+    {
+     "category": "praise",
+     "n": 75,
+     "share_pct": 50,
+     "high": 0
+    },
+    {
+     "category": "account_access",
+     "n": 23,
+     "share_pct": 15,
+     "high": 22
+    },
+    {
+     "category": "monetization",
+     "n": 11,
+     "share_pct": 7,
+     "high": 3
+    },
+    {
+     "category": "other",
+     "n": 11,
+     "share_pct": 7,
+     "high": 0
+    },
+    {
+     "category": "bug_crash",
+     "n": 10,
+     "share_pct": 7,
+     "high": 5
+    },
+    {
+     "category": "feature_request",
+     "n": 6,
+     "share_pct": 4,
+     "high": 1
+    },
+    {
+     "category": "core_experience",
+     "n": 5,
+     "share_pct": 3,
+     "high": 0
+    },
+    {
+     "category": "support",
+     "n": 5,
+     "share_pct": 3,
+     "high": 3
+    },
+    {
+     "category": "ux_design",
+     "n": 5,
+     "share_pct": 3,
      "high": 0
     }
    ]
